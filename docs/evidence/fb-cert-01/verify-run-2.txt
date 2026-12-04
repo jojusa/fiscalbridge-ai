@@ -1,0 +1,402 @@
+
+> fiscalbridge-ai@0.0.0 verify
+> node scripts/verify.mjs
+
+
+> fiscalbridge-ai@0.0.0 dep:check
+> depcruise "{packages,apps,examples,scripts,tests,test-support}/**/*.{ts,tsx,mts,cts,js,mjs,cjs,jsx}" --config .dependency-cruiser.cjs && node scripts/scan-forbidden-apis.mjs
+
+
+Ô£ö no dependency violations found (589 modules, 1879 dependencies cruised)
+
+ok scan-forbidden-apis: no forbidden API usage found (purity: 31 files, money: 58 files, llm-url: 348 files)
+
+> fiscalbridge-ai@0.0.0 typecheck
+> tsc -b && tsc -p apps/web/tsconfig.json
+
+
+> fiscalbridge-ai@0.0.0 lint
+> eslint .
+
+
+> fiscalbridge-ai@0.0.0 build
+> tsc -b && npm run build --workspaces --if-present
+
+
+> @fiscalbridge/web@0.0.0 build
+> node scripts/next.mjs build && node scripts/prepare-standalone.mjs
+
+Ôû▓ Next.js 16.4.6 (Turbopack)
+Ô£ô Running next.config.ts took 185ms
+- Experiments (use with caution):
+  ┬À proxyClientMaxBodySize: 2162689
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 1433ms
+  Running TypeScript ...
+  Finished TypeScript in 13.8s ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/13) ...
+{"level":"info","timestamp":"2026-12-03T03:07:50.067Z","action":"configure_ai","outcomeCode":"DETERMINISTIC","code":"AI_MODE_SELECTED"}
+  Generating static pages using 15 workers (3/13) 
+  Generating static pages using 15 workers (6/13) 
+  Generating static pages using 15 workers (9/13) 
+Ô£ô Generating static pages using 15 workers (13/13) in 413ms
+  Finalizing page optimization ...
+
+Route (app)
+Ôöî ãÆ /
+Ôö£ ãÆ /_not-found
+Ôö£ ãÆ /anomalies
+Ôö£ ãÆ /api/[...path]
+Ôö£ ãÆ /api/config/defaults
+Ôö£ ãÆ /api/config/validate
+Ôö£ ãÆ /api/demo
+Ôö£ ãÆ /api/imports
+Ôö£ ãÆ /api/imports/[importId]
+Ôö£ ãÆ /api/imports/propose
+Ôö£ ãÆ /api/runs
+Ôö£ ãÆ /api/runs/[runId]
+Ôö£ ãÆ /api/runs/[runId]/anomalies
+Ôö£ ãÆ /api/runs/[runId]/dashboard
+Ôö£ ãÆ /api/runs/[runId]/decisions
+Ôö£ ãÆ /api/runs/[runId]/explanations
+Ôö£ ãÆ /api/runs/[runId]/export
+Ôö£ ãÆ /api/runs/[runId]/matches
+Ôö£ ãÆ /api/runs/[runId]/matches/[matchId]
+Ôö£ ãÆ /api/runs/[runId]/movements
+Ôö£ ãÆ /api/runs/[runId]/pending
+Ôö£ ãÆ /api/session/delete
+Ôö£ ãÆ /configure
+Ôö£ ãÆ /dashboard
+Ôö£ ãÆ /export
+Ôö£ Ôùï /icon.svg
+Ôö£ ãÆ /import/bank
+Ôö£ ãÆ /import/ledger
+Ôö£ ãÆ /matches/[matchId]
+Ôö£ ãÆ /pending
+Ôö£ ãÆ /reconciled
+Ôöö ãÆ /review
+
+
+ãÆ Proxy (Middleware)
+
+Ôùï  (Static)   prerendered as static content
+ãÆ  (Dynamic)  server-rendered on demand
+
+Standalone output ready: copied .next/static, public/ and the web font licenses next to server.js.
+
+> fiscalbridge-ai@0.0.0 test:unit
+> vitest run --project unit
+
+
+ RUN  v5.1.2 <repo>
+
+
+ Test Files  74 passed (74)
+      Tests  1314 passed (1314)
+   Start at  22:07:54
+   Duration  11.83s (import 51%, transform 24%, tests 23%, worker 3%)
+
+    Isolate  74 workers spawned ┬À ~814ms startup each (spawn + environment, per file)
+             at least ~3.20s faster with isolate: false ÔÇö reuses workers across files instead of one per file
+
+
+ RUN  v5.1.2 <repo>
+
+
+ Test Files  5 passed (5)
+      Tests  82 passed (82)
+   Start at  22:08:10
+   Duration  1.48s (tests 41%, import 32%, transform 15%, worker 12%, environment 1%)
+
+
+> fiscalbridge-ai@0.0.0 test:prop
+> vitest run --project prop
+
+
+ RUN  v5.1.2 <repo>
+
+
+ Test Files  12 passed (12)
+      Tests  24 passed (24)
+   Start at  22:08:14
+   Duration  4.30s (tests 52%, import 30%, transform 17%, worker 1%)
+
+
+> fiscalbridge-ai@0.0.0 test:int
+> vitest run --project int
+
+
+ RUN  v5.1.2 <repo>
+
+
+ Test Files  8 passed (8)
+      Tests  89 passed (89)
+   Start at  22:08:20
+   Duration  3.90s (tests 41%, import 32%, transform 26%, worker 1%)
+
+
+> fiscalbridge-ai@0.0.0 portability
+> node scripts/portability-test/run.mjs
+
+FiscalBridge AI portability test (Requirements 2.2, 1.6)
+
+== Node.js version
+node v24.22.1 (win32 x64)
+
+== Build financial-contracts and reconciliation-core with tsc -b (no apps/web)
+$ node <repo>\node_modules\typescript\bin\tsc -b --verbose packages/financial-contracts packages/reconciliation-core   (cwd: .)
+  | 10:08:26 p. m. - Projects in this build: 
+  |     * packages/financial-contracts/tsconfig.json
+  |     * packages/reconciliation-core/tsconfig.json
+  | 
+  | 10:08:26 p. m. - Project 'packages/financial-contracts/tsconfig.json' is up to date because newest input 'packages/financial-contracts/src/index.ts' is older than output 'packages/financial-contracts/tsconfig.tsbuildinfo'
+  | 
+  | 10:08:26 p. m. - Project 'packages/reconciliation-core/tsconfig.json' is up to date because newest input 'packages/reconciliation-core/src/index.ts' is older than output 'packages/reconciliation-core/tsconfig.tsbuildinfo'
+ok build graph = [packages/financial-contracts/tsconfig.json, packages/reconciliation-core/tsconfig.json]; apps/web not built
+
+== Pack both packages with npm pack
+$ node <home>\AppData\Roaming\npm\node_modules\npm\bin\npm-cli.js pack --json --pack-destination <repo>\node_modules\.cache\fiscalbridge-portability\tarballs   (cwd: packages/financial-contracts)
+ok fiscalbridge-financial-contracts-0.0.0.tgz (74 files, 54148 bytes, integrity sha512-AxGj9+g2jvFxitvGbihQyadz8/HjZok/WFaWq+U9HV4TZlfnCDSPcnSVZX5f59F9OSPNlR0MihwcYA8XuIdWnw==)
+$ node <home>\AppData\Roaming\npm\node_modules\npm\bin\npm-cli.js pack --json --pack-destination <repo>\node_modules\.cache\fiscalbridge-portability\tarballs   (cwd: packages/reconciliation-core)
+ok fiscalbridge-reconciliation-core-0.0.0.tgz (54 files, 52560 bytes, integrity sha512-PHLRHJV5AMwoOasOAcQ81qSuM2QtdRzKgfc4DdtgksCYT55RCY27ene2RwNF6+5Ne0u/SDB1HL2uZRNHFJSDIw==)
+
+== Create the isolated consumer project
+ok node_modules/.cache/fiscalbridge-portability/consumer/package.json dependencies: {"@fiscalbridge/financial-contracts":"file:../tarballs/fiscalbridge-financial-contracts-0.0.0.tgz","@fiscalbridge/reconciliation-core":"file:../tarballs/fiscalbridge-reconciliation-core-0.0.0.tgz"}
+
+== Install the consumer (tarballs + their registry dependencies only)
+$ node <home>\AppData\Roaming\npm\node_modules\npm\bin\npm-cli.js install --no-audit --no-fund --ignore-scripts --prefer-offline --no-workspaces --loglevel=warn   (cwd: node_modules/.cache/fiscalbridge-portability/consumer)
+  | 
+  | added 4 packages in 5s
+
+== Run the consumer script with Node 24
+$ node check.mjs   (cwd: node_modules/.cache/fiscalbridge-portability/consumer)
+  |   ok   @fiscalbridge/financial-contracts resolves inside the isolated node_modules
+  |   ok   @fiscalbridge/financial-contracts resolves to its built dist entry
+  |   ok   @fiscalbridge/reconciliation-core resolves inside the isolated node_modules
+  |   ok   @fiscalbridge/reconciliation-core resolves to its built dist entry
+  |   ok   fixture movements pass contract validation
+  |   ok   every fixture amount is a bigint above 2^53 Minor_Units
+  |   ok   Money add is exact above 2^53
+  |   ok   formatMinorUnits is exact above 2^53
+  |   ok   reconcile returns ok
+  |   ok   engineVersion
+  |   ok   ruleConfigVersion
+  |   ok   matches (rule, status, confidence, movements, evidence)
+  |   ok   anomaly count
+  |   ok   movementStatus
+  |   ok   summary for COP exists
+  |   ok   COP summary (counts, exact totals, rate)
+  |   ok   COP totals are bigint
+  |   ok   result serializes with the contract codec
+  |   ok   JSON carries "minorUnits":"12345678901234567" as a string
+  |   ok   JSON carries "minorUnits":"21352878155975560" as a string
+  |   ok   JSON has no minor units as JSON numbers
+  |   ok   serialized result parses and validates
+  |   ok   JSON round-trip is deep-equal
+  | portability consumer: PASS (23 checks, node v24.22.1)
+
+== Check the installed dependency tree
+$ node <home>\AppData\Roaming\npm\node_modules\npm\bin\npm-cli.js ls --all --json --no-workspaces   (cwd: node_modules/.cache/fiscalbridge-portability/consumer)
+  installed @fiscalbridge/financial-contracts@0.0.0  (node_modules/@fiscalbridge/financial-contracts)
+  installed @fiscalbridge/reconciliation-core@0.0.0  (node_modules/@fiscalbridge/reconciliation-core)
+  installed @noble/hashes@2.4.0  (node_modules/@noble/hashes)
+  installed zod@4.6.7  (node_modules/zod)
+ok 4 packages installed; npm ls reports no problems; no next/react/DB driver/ORM/LLM SDK
+
+portability: PASS (13495 ms)
+  - node v24.22.1
+  - tsc -b built only financial-contracts and reconciliation-core
+  - packed fiscalbridge-financial-contracts-0.0.0.tgz, fiscalbridge-reconciliation-core-0.0.0.tgz
+  - isolated npm install succeeded
+  - consumer reconciled the >2^53 fixture with the expected result
+  - installed tree: @fiscalbridge/financial-contracts, @fiscalbridge/reconciliation-core, @noble/hashes, zod
+
+ RUN  v5.1.2 <repo>
+
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  22:08:42
+   Duration  639ms (tests 44%, import 27%, transform 18%, worker 11%)
+
+
+> fiscalbridge-ai@0.0.0 test:e2e
+> npm run test:e2e --workspace=apps/web
+
+
+> @fiscalbridge/web@0.0.0 test:e2e
+> playwright test
+
+[WebServer] Ôû▓ Next.js 16.4.6
+[WebServer] - Local:         http://127.0.0.1:3210
+[WebServer] - Network:       http://127.0.0.1:3210
+[WebServer] Ô£ô Ready in 0ms
+[WebServer] Ô£ô Running next.config took 34ms
+[WebServer] {"level":"info","timestamp":"2026-12-03T03:08:52.684Z","action":"configure_ai","outcomeCode":"SIMULATED","code":"AI_MODE_SELECTED"}
+
+Running 68 tests using 1 worker
+
+  ok  1 [chromium] ÔÇ║ e2e\accessibility.spec.ts:47:7 ÔÇ║ axe, mobile viewport ÔÇ║ / has no serious or critical violations (2.8s)
+  ok  2 [chromium] ÔÇ║ e2e\accessibility.spec.ts:47:7 ÔÇ║ axe, mobile viewport ÔÇ║ /import/bank has no serious or critical violations (1.4s)
+  ok  3 [chromium] ÔÇ║ e2e\accessibility.spec.ts:47:7 ÔÇ║ axe, mobile viewport ÔÇ║ /import/ledger has no serious or critical violations (1.7s)
+  ok  4 [chromium] ÔÇ║ e2e\accessibility.spec.ts:47:7 ÔÇ║ axe, mobile viewport ÔÇ║ /configure has no serious or critical violations (1.5s)
+  ok  5 [chromium] ÔÇ║ e2e\accessibility.spec.ts:54:7 ÔÇ║ axe, mobile viewport ÔÇ║ /dashboard without a run (empty state) has no serious or critical violations (1.6s)
+  ok  6 [chromium] ÔÇ║ e2e\accessibility.spec.ts:54:7 ÔÇ║ axe, mobile viewport ÔÇ║ /reconciled without a run (empty state) has no serious or critical violations (1.3s)
+  ok  7 [chromium] ÔÇ║ e2e\accessibility.spec.ts:54:7 ÔÇ║ axe, mobile viewport ÔÇ║ /pending without a run (empty state) has no serious or critical violations (1.7s)
+  ok  8 [chromium] ÔÇ║ e2e\accessibility.spec.ts:54:7 ÔÇ║ axe, mobile viewport ÔÇ║ /anomalies without a run (empty state) has no serious or critical violations (1.6s)
+  ok  9 [chromium] ÔÇ║ e2e\accessibility.spec.ts:54:7 ÔÇ║ axe, mobile viewport ÔÇ║ /review without a run (empty state) has no serious or critical violations (1.0s)
+  ok 10 [chromium] ÔÇ║ e2e\accessibility.spec.ts:54:7 ÔÇ║ axe, mobile viewport ÔÇ║ /export without a run (empty state) has no serious or critical violations (1.1s)
+  ok 11 [chromium] ÔÇ║ e2e\accessibility.spec.ts:67:9 ÔÇ║ axe, mobile viewport ÔÇ║ with the instant demo loaded ÔÇ║ /dashboard has no serious or critical violations (4.7s)
+  ok 12 [chromium] ÔÇ║ e2e\accessibility.spec.ts:67:9 ÔÇ║ axe, mobile viewport ÔÇ║ with the instant demo loaded ÔÇ║ /reconciled has no serious or critical violations (2.1s)
+  ok 13 [chromium] ÔÇ║ e2e\accessibility.spec.ts:67:9 ÔÇ║ axe, mobile viewport ÔÇ║ with the instant demo loaded ÔÇ║ /pending has no serious or critical violations (2.8s)
+  ok 14 [chromium] ÔÇ║ e2e\accessibility.spec.ts:67:9 ÔÇ║ axe, mobile viewport ÔÇ║ with the instant demo loaded ÔÇ║ /anomalies has no serious or critical violations (3.1s)
+  ok 15 [chromium] ÔÇ║ e2e\accessibility.spec.ts:67:9 ÔÇ║ axe, mobile viewport ÔÇ║ with the instant demo loaded ÔÇ║ /review has no serious or critical violations (1.9s)
+  ok 16 [chromium] ÔÇ║ e2e\accessibility.spec.ts:67:9 ÔÇ║ axe, mobile viewport ÔÇ║ with the instant demo loaded ÔÇ║ /export has no serious or critical violations (1.7s)
+  ok 17 [chromium] ÔÇ║ e2e\accessibility.spec.ts:73:7 ÔÇ║ axe, mobile viewport ÔÇ║ with the instant demo loaded ÔÇ║ anomaly center filtered by one type (2.1s)
+  ok 18 [chromium] ÔÇ║ e2e\accessibility.spec.ts:78:7 ÔÇ║ axe, mobile viewport ÔÇ║ with the instant demo loaded ÔÇ║ match detail (2.2s)
+  ok 19 [chromium] ÔÇ║ e2e\accessibility.spec.ts:83:7 ÔÇ║ axe, mobile viewport ÔÇ║ with the instant demo loaded ÔÇ║ match detail with an explanation (2.3s)
+  ok 20 [chromium] ÔÇ║ e2e\accessibility.spec.ts:91:7 ÔÇ║ axe, mobile viewport ÔÇ║ with the instant demo loaded ÔÇ║ manual review of a pending match, with side-by-side comparison (2.2s)
+  ok 21 [chromium] ÔÇ║ e2e\accessibility.spec.ts:97:7 ÔÇ║ axe, mobile viewport ÔÇ║ with the instant demo loaded ÔÇ║ manual review with a validation message (2.3s)
+  ok 22 [chromium] ÔÇ║ e2e\accessibility.spec.ts:104:7 ÔÇ║ axe, mobile viewport ÔÇ║ with the instant demo loaded ÔÇ║ manual review with the reversal confirmation open (2.0s)
+  ok 23 [chromium] ÔÇ║ e2e\accessibility.spec.ts:112:7 ÔÇ║ axe, mobile viewport ÔÇ║ with the instant demo loaded ÔÇ║ dashboard with the filter panel and a timeline table open (4.7s)
+  ok 24 [chromium] ÔÇ║ e2e\accessibility.spec.ts:119:7 ÔÇ║ axe, mobile viewport ÔÇ║ with the instant demo loaded ÔÇ║ dashboard with an invalid filter in the address (2.8s)
+  ok 25 [chromium] ÔÇ║ e2e\accessibility.spec.ts:47:7 ÔÇ║ axe, desktop viewport ÔÇ║ / has no serious or critical violations (1.3s)
+  ok 26 [chromium] ÔÇ║ e2e\accessibility.spec.ts:47:7 ÔÇ║ axe, desktop viewport ÔÇ║ /import/bank has no serious or critical violations (922ms)
+  ok 27 [chromium] ÔÇ║ e2e\accessibility.spec.ts:47:7 ÔÇ║ axe, desktop viewport ÔÇ║ /import/ledger has no serious or critical violations (1.1s)
+  ok 28 [chromium] ÔÇ║ e2e\accessibility.spec.ts:47:7 ÔÇ║ axe, desktop viewport ÔÇ║ /configure has no serious or critical violations (1.2s)
+  ok 29 [chromium] ÔÇ║ e2e\accessibility.spec.ts:54:7 ÔÇ║ axe, desktop viewport ÔÇ║ /dashboard without a run (empty state) has no serious or critical violations (951ms)
+  ok 30 [chromium] ÔÇ║ e2e\accessibility.spec.ts:54:7 ÔÇ║ axe, desktop viewport ÔÇ║ /reconciled without a run (empty state) has no serious or critical violations (904ms)
+  ok 31 [chromium] ÔÇ║ e2e\accessibility.spec.ts:54:7 ÔÇ║ axe, desktop viewport ÔÇ║ /pending without a run (empty state) has no serious or critical violations (1.2s)
+  ok 32 [chromium] ÔÇ║ e2e\accessibility.spec.ts:54:7 ÔÇ║ axe, desktop viewport ÔÇ║ /anomalies without a run (empty state) has no serious or critical violations (1.4s)
+  ok 33 [chromium] ÔÇ║ e2e\accessibility.spec.ts:54:7 ÔÇ║ axe, desktop viewport ÔÇ║ /review without a run (empty state) has no serious or critical violations (1.8s)
+  ok 34 [chromium] ÔÇ║ e2e\accessibility.spec.ts:54:7 ÔÇ║ axe, desktop viewport ÔÇ║ /export without a run (empty state) has no serious or critical violations (1.6s)
+  ok 35 [chromium] ÔÇ║ e2e\accessibility.spec.ts:67:9 ÔÇ║ axe, desktop viewport ÔÇ║ with the instant demo loaded ÔÇ║ /dashboard has no serious or critical violations (4.3s)
+  ok 36 [chromium] ÔÇ║ e2e\accessibility.spec.ts:67:9 ÔÇ║ axe, desktop viewport ÔÇ║ with the instant demo loaded ÔÇ║ /reconciled has no serious or critical violations (1.5s)
+  ok 37 [chromium] ÔÇ║ e2e\accessibility.spec.ts:67:9 ÔÇ║ axe, desktop viewport ÔÇ║ with the instant demo loaded ÔÇ║ /pending has no serious or critical violations (2.3s)
+  ok 38 [chromium] ÔÇ║ e2e\accessibility.spec.ts:67:9 ÔÇ║ axe, desktop viewport ÔÇ║ with the instant demo loaded ÔÇ║ /anomalies has no serious or critical violations (3.7s)
+  ok 39 [chromium] ÔÇ║ e2e\accessibility.spec.ts:67:9 ÔÇ║ axe, desktop viewport ÔÇ║ with the instant demo loaded ÔÇ║ /review has no serious or critical violations (2.4s)
+  ok 40 [chromium] ÔÇ║ e2e\accessibility.spec.ts:67:9 ÔÇ║ axe, desktop viewport ÔÇ║ with the instant demo loaded ÔÇ║ /export has no serious or critical violations (2.1s)
+  ok 41 [chromium] ÔÇ║ e2e\accessibility.spec.ts:73:7 ÔÇ║ axe, desktop viewport ÔÇ║ with the instant demo loaded ÔÇ║ anomaly center filtered by one type (2.2s)
+  ok 42 [chromium] ÔÇ║ e2e\accessibility.spec.ts:78:7 ÔÇ║ axe, desktop viewport ÔÇ║ with the instant demo loaded ÔÇ║ match detail (1.7s)
+  ok 43 [chromium] ÔÇ║ e2e\accessibility.spec.ts:83:7 ÔÇ║ axe, desktop viewport ÔÇ║ with the instant demo loaded ÔÇ║ match detail with an explanation (1.8s)
+  ok 44 [chromium] ÔÇ║ e2e\accessibility.spec.ts:91:7 ÔÇ║ axe, desktop viewport ÔÇ║ with the instant demo loaded ÔÇ║ manual review of a pending match, with side-by-side comparison (1.9s)
+  ok 45 [chromium] ÔÇ║ e2e\accessibility.spec.ts:97:7 ÔÇ║ axe, desktop viewport ÔÇ║ with the instant demo loaded ÔÇ║ manual review with a validation message (2.6s)
+  ok 46 [chromium] ÔÇ║ e2e\accessibility.spec.ts:104:7 ÔÇ║ axe, desktop viewport ÔÇ║ with the instant demo loaded ÔÇ║ manual review with the reversal confirmation open (2.6s)
+  ok 47 [chromium] ÔÇ║ e2e\accessibility.spec.ts:112:7 ÔÇ║ axe, desktop viewport ÔÇ║ with the instant demo loaded ÔÇ║ dashboard with the filter panel and a timeline table open (4.1s)
+  ok 48 [chromium] ÔÇ║ e2e\accessibility.spec.ts:119:7 ÔÇ║ axe, desktop viewport ÔÇ║ with the instant demo loaded ÔÇ║ dashboard with an invalid filter in the address (1.8s)
+  ok 49 [chromium] ÔÇ║ e2e\layout-keyboard.spec.ts:88:5 ÔÇ║ mobile viewport (375 px) ÔÇ║ no screen scrolls horizontally (6.7s)
+  ok 50 [chromium] ÔÇ║ e2e\layout-keyboard.spec.ts:105:5 ÔÇ║ mobile viewport (375 px) ÔÇ║ the empty states do not scroll horizontally (2.9s)
+  ok 51 [chromium] ÔÇ║ e2e\layout-keyboard.spec.ts:113:5 ÔÇ║ mobile viewport (375 px) ÔÇ║ expanded panels do not scroll the page horizontally (3.3s)
+  ok 52 [chromium] ÔÇ║ e2e\layout-keyboard.spec.ts:88:5 ÔÇ║ desktop viewport (1440 px) ÔÇ║ no screen scrolls horizontally (7.6s)
+  ok 53 [chromium] ÔÇ║ e2e\layout-keyboard.spec.ts:105:5 ÔÇ║ desktop viewport (1440 px) ÔÇ║ the empty states do not scroll horizontally (2.7s)
+  ok 54 [chromium] ÔÇ║ e2e\layout-keyboard.spec.ts:113:5 ÔÇ║ desktop viewport (1440 px) ÔÇ║ expanded panels do not scroll the page horizontally (2.5s)
+  ok 55 [chromium] ÔÇ║ e2e\layout-keyboard.spec.ts:126:3 ÔÇ║ keyboard ÔÇ║ the skip link is the first stop, becomes visible and moves focus into the main content (1.3s)
+  ok 56 [chromium] ÔÇ║ e2e\layout-keyboard.spec.ts:148:5 ÔÇ║ keyboard ÔÇ║ /: every control is reachable with Tab and shows a focus outline (1.5s)
+  ok 57 [chromium] ÔÇ║ e2e\layout-keyboard.spec.ts:148:5 ÔÇ║ keyboard ÔÇ║ /dashboard: every control is reachable with Tab and shows a focus outline (16.8s)
+  ok 58 [chromium] ÔÇ║ e2e\layout-keyboard.spec.ts:148:5 ÔÇ║ keyboard ÔÇ║ /anomalies: every control is reachable with Tab and shows a focus outline (16.2s)
+  ok 59 [chromium] ÔÇ║ e2e\layout-keyboard.spec.ts:148:5 ÔÇ║ keyboard ÔÇ║ /review: every control is reachable with Tab and shows a focus outline (3.3s)
+  ok 60 [chromium] ÔÇ║ e2e\layout-keyboard.spec.ts:148:5 ÔÇ║ keyboard ÔÇ║ /configure: every control is reachable with Tab and shows a focus outline (2.5s)
+  ok 61 [chromium] ÔÇ║ e2e\layout-keyboard.spec.ts:160:3 ÔÇ║ keyboard ÔÇ║ the reversal confirmation takes focus and its buttons are reached with Tab, with a visible outline (2.8s)
+  ok 62 [chromium] ÔÇ║ e2e\layout-keyboard.spec.ts:187:3 ÔÇ║ tables (FB-UX-01) ÔÇ║ rows show a short identifier and the copy button puts the full one on the clipboard (3.2s)
+  ok 63 [chromium] ÔÇ║ e2e\layout-keyboard.spec.ts:204:3 ÔÇ║ tables (FB-UX-01) ÔÇ║ a row keeps to one line of text per cell on a wide screen (2.9s)
+  ok 64 [chromium] ÔÇ║ e2e\layout-keyboard.spec.ts:213:3 ÔÇ║ tables (FB-UX-01) ÔÇ║ the search filter and the pagination keep working (13.9s)
+Instant demo: dashboard figures visible 4995 ms after the click (limit 5000 ms).
+  ok 65 [chromium] ÔÇ║ e2e\main-flow.spec.ts:85:1 ÔÇ║ landing ÔåÆ instant demo ÔåÆ anomalies ÔåÆ simulated explanation ÔåÆ approve, reject, reverse ÔåÆ export (36.9s)
+[WebServer] {"level":"warn","timestamp":"2026-12-03T03:12:58.863Z","action":"api_request","code":"CROSS_SITE_REQUEST_REJECTED"}
+  ok 66 [chromium] ÔÇ║ e2e\security.spec.ts:49:1 ÔÇ║ security headers on pages, API responses, static assets, 404s and errors (14.8s)
+[WebServer] {"level":"warn","timestamp":"2026-12-03T03:13:10.385Z","action":"api_request","code":"CROSS_SITE_REQUEST_REJECTED"}
+  ok 67 [chromium] ÔÇ║ e2e\security.spec.ts:80:1 ÔÇ║ anonymous visits create no session; the demo sets an HttpOnly, SameSite=Lax, Secure cookie; cross-site writes are rejected (12.5s)
+  ok 68 [chromium] ÔÇ║ e2e\security.spec.ts:213:1 ÔÇ║ XSS payloads in CSV fields render as text and never execute (11.3s)
+
+  68 passed (4.6m)
+
+> fiscalbridge-ai@0.0.0 bench
+> node scripts/benchmark-runner/run.mjs
+
+[bench] building reconciliation-core and financial-contracts (tsc -b packages/reconciliation-core)
+[bench] scenario Typical: starting child process
+[bench] Typical: generated 5000 bank + 5000 ledger movements in 59 ms
+[bench] Typical: warm-up 1/2 1094 ms
+[bench] Typical: warm-up 2/2 840 ms
+[bench] Typical: run 1/10 1011 ms, peak heap 95 MiB
+[bench] Typical: run 2/10 1000 ms, peak heap 101 MiB
+[bench] Typical: run 3/10 1103 ms, peak heap 99 MiB
+[bench] Typical: run 4/10 1018 ms, peak heap 100 MiB
+[bench] Typical: run 5/10 663 ms, peak heap 101 MiB
+[bench] Typical: run 6/10 651 ms, peak heap 99 MiB
+[bench] Typical: run 7/10 782 ms, peak heap 100 MiB
+[bench] Typical: run 8/10 836 ms, peak heap 100 MiB
+[bench] Typical: run 9/10 940 ms, peak heap 100 MiB
+[bench] Typical: run 10/10 1285 ms, peak heap 99 MiB
+[bench] scenario Repeated_References: starting child process
+[bench] Repeated_References: generated 5000 bank + 5000 ledger movements in 81 ms
+[bench] Repeated_References: warm-up 1/2 1528 ms
+[bench] Repeated_References: warm-up 2/2 1194 ms
+[bench] Repeated_References: run 1/10 1160 ms, peak heap 91 MiB
+[bench] Repeated_References: run 2/10 964 ms, peak heap 95 MiB
+[bench] Repeated_References: run 3/10 849 ms, peak heap 95 MiB
+[bench] Repeated_References: run 4/10 797 ms, peak heap 95 MiB
+[bench] Repeated_References: run 5/10 690 ms, peak heap 95 MiB
+[bench] Repeated_References: run 6/10 692 ms, peak heap 95 MiB
+[bench] Repeated_References: run 7/10 757 ms, peak heap 95 MiB
+[bench] Repeated_References: run 8/10 734 ms, peak heap 94 MiB
+[bench] Repeated_References: run 9/10 710 ms, peak heap 95 MiB
+[bench] Repeated_References: run 10/10 831 ms, peak heap 94 MiB
+[bench] scenario Identical_Amounts: starting child process
+[bench] Identical_Amounts: generated 5000 bank + 5000 ledger movements in 41 ms
+[bench] Identical_Amounts: warm-up 1/2 5184 ms
+[bench] Identical_Amounts: warm-up 2/2 4716 ms
+[bench] Identical_Amounts: run 1/10 3986 ms, peak heap 312 MiB
+[bench] Identical_Amounts: run 2/10 4633 ms, peak heap 373 MiB
+[bench] Identical_Amounts: run 3/10 5437 ms, peak heap 382 MiB
+[bench] Identical_Amounts: run 4/10 5011 ms, peak heap 383 MiB
+[bench] Identical_Amounts: run 5/10 4936 ms, peak heap 363 MiB
+[bench] Identical_Amounts: run 6/10 3434 ms, peak heap 378 MiB
+[bench] Identical_Amounts: run 7/10 3705 ms, peak heap 377 MiB
+[bench] Identical_Amounts: run 8/10 4461 ms, peak heap 375 MiB
+[bench] Identical_Amounts: run 9/10 4507 ms, peak heap 377 MiB
+[bench] Identical_Amounts: run 10/10 4890 ms, peak heap 374 MiB
+[bench] scenario Large_Ambiguity: starting child process
+[bench] Large_Ambiguity: generated 5000 bank + 5000 ledger movements in 28 ms
+[bench] Large_Ambiguity: warm-up 1/2 9364 ms
+[bench] Large_Ambiguity: warm-up 2/2 8249 ms
+[bench] Large_Ambiguity: run 1/10 9303 ms, peak heap 509 MiB
+[bench] Large_Ambiguity: run 2/10 11072 ms, peak heap 629 MiB
+[bench] Large_Ambiguity: run 3/10 10072 ms, peak heap 622 MiB
+[bench] Large_Ambiguity: run 4/10 11537 ms, peak heap 628 MiB
+[bench] Large_Ambiguity: run 5/10 10375 ms, peak heap 622 MiB
+[bench] Large_Ambiguity: run 6/10 10649 ms, peak heap 628 MiB
+[bench] Large_Ambiguity: run 7/10 9975 ms, peak heap 622 MiB
+[bench] Large_Ambiguity: run 8/10 9625 ms, peak heap 629 MiB
+[bench] Large_Ambiguity: run 9/10 9288 ms, peak heap 623 MiB
+[bench] Large_Ambiguity: run 10/10 8934 ms, peak heap 628 MiB
+
+scenario              median ms    p95 ms       peak heap MiB  within 5 s
+Typical               970.260      1285.439     101.0          yes
+Repeated_References   777.351      1160.967     95.3           yes
+Identical_Amounts     4570.467     5437.058     382.9          yes
+Large_Ambiguity       10023.736    11537.657    628.9          NO
+wrote docs/benchmarks/results/engine-benchmark-results.json
+wrote docs/benchmarks/results/engine-benchmark-results.md
+benchmark gate: FAIL
+  PASS     dep-rules
+  PASS     typecheck
+  PASS     lint
+  PASS     build
+  PASS     unit
+  PASS     tooling
+  PASS     prop
+  PASS     int
+  PASS     portability
+  PASS     security
+  PASS     e2e
+  FAIL     bench
+verify: FAIL. Output: reports/verify/20261203T030559Z
+  NOT_RUN  audit
+  NOT_RUN  secrets
+  NOT_RUN  license
+  NOT_RUN  inventory
+  NOT_RUN  examples
+exit=1

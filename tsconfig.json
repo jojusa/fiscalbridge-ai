@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.tooling.json" },
+    { "path": "./packages/financial-contracts" },
+    { "path": "./packages/financial-contracts/tsconfig.test.json" },
+    { "path": "./packages/reconciliation-core" },
+    { "path": "./packages/reconciliation-core/tsconfig.test.json" },
+    { "path": "./packages/reconciliation-importers" },
+    { "path": "./packages/reconciliation-importers/tsconfig.test.json" },
+    { "path": "./packages/anomaly-analysis" },
+    { "path": "./packages/anomaly-analysis/tsconfig.test.json" },
+    { "path": "./packages/reconciliation-application" },
+    { "path": "./packages/reconciliation-application/tsconfig.test.json" },
+    { "path": "./packages/reconciliation-persistence" },
+    { "path": "./packages/reconciliation-persistence/tsconfig.test.json" },
+    { "path": "./examples" },
+    { "path": "./tests" }
+  ]
+}

@@ -1,0 +1,16 @@
+
+> fiscalbridge-ai@0.0.0 test:unit
+> vitest run --project unit
+
+
+ RUN  v5.1.2 <repo>
+
+
+ Test Files  75 passed (75)
+      Tests  1326 passed (1326)
+   Start at  14:23:46
+   Duration  5.67s (import 51%, transform 25%, tests 22%, worker 2%)
+
+    Isolate  75 workers spawned · ~359ms startup each (spawn + environment, per file)
+             at least ~1.44s faster with isolate: false — reuses workers across files instead of one per file
+

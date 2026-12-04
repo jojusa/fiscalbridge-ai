@@ -1,0 +1,1 @@
+ok license-check: 222 installed package(s), 222 passing, 0 failing; 69 lockfile entr(y/ies) for other platforms not evaluated; report reports/license/license-check.json

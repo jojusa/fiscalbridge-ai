@@ -1,0 +1,2113 @@
+{
+  "manifestVersion": 1,
+  "generator": {
+    "name": "fiscalbridge-demo-generator",
+    "version": 1,
+    "seed": 20261204,
+    "prng": "mulberry32"
+  },
+  "notice": "Demo with synthetic data. Not production financial software.",
+  "company": {
+    "name": "Andes Demo Trading S.A.S.",
+    "taxId": "DEMO-NIT-900123456-7",
+    "bankName": "Demo Andean Bank",
+    "bankAccountNumber": "DEMO-ACC-001",
+    "accountScopeId": "DEMO-ACC-001",
+    "currency": "COP",
+    "statementPeriod": {
+      "from": "2026-01-01",
+      "to": "2026-03-31"
+    }
+  },
+  "ruleConfig": "DEFAULT_RULE_CONFIG",
+  "movementIdentification": "Movements are identified by source and rowNumber (1-based record number, header = row 1). Map them to Movement_IDs through sourceRowNumber of the imported movements.",
+  "files": {
+    "bank": {
+      "fileName": "bank.csv",
+      "source": "bank",
+      "importProfile": "Default_Bank_Profile",
+      "amountLayout": "Signed_Column",
+      "signConvention": {
+        "invertSign": false
+      },
+      "formatProfile": {
+        "delimiter": ",",
+        "decimal": ".",
+        "thousands": "",
+        "dateFormat": "YYYY-MM-DD"
+      },
+      "defaultCurrency": "COP",
+      "accountScopeId": "DEMO-ACC-001",
+      "header": [
+        "Date",
+        "Transaction ID",
+        "Description",
+        "Reference",
+        "Amount",
+        "Currency"
+      ],
+      "expectedColumnMapping": {
+        "date": "Date",
+        "amount": "Amount",
+        "currency": "Currency",
+        "reference": "Reference",
+        "description": "Description",
+        "externalId": "Transaction ID"
+      },
+      "totalRows": 34,
+      "acceptedRows": 29,
+      "rejectedRows": 5
+    },
+    "ledger": {
+      "fileName": "ledger.csv",
+      "source": "ledger",
+      "importProfile": "Default_Ledger_Profile",
+      "amountLayout": "Debit_Credit_Columns",
+      "signConvention": {
+        "inflowColumn": "debit"
+      },
+      "formatProfile": {
+        "delimiter": ",",
+        "decimal": ".",
+        "thousands": "",
+        "dateFormat": "YYYY-MM-DD"
+      },
+      "defaultCurrency": "COP",
+      "accountScopeId": "DEMO-ACC-001",
+      "header": [
+        "Posting Date",
+        "ID",
+        "Document Number",
+        "Concept",
+        "Third Party",
+        "Third Party Tax ID",
+        "Debit",
+        "Credit",
+        "Currency"
+      ],
+      "expectedColumnMapping": {
+        "date": "Posting Date",
+        "debit": "Debit",
+        "credit": "Credit",
+        "currency": "Currency",
+        "reference": "Document Number",
+        "description": "Concept",
+        "externalId": "ID"
+      },
+      "totalRows": 28,
+      "acceptedRows": 24,
+      "rejectedRows": 4
+    }
+  },
+  "cases": [
+    {
+      "caseId": "R1-01",
+      "title": "R1_EXACT match, Auto_Reconciled"
+    },
+    {
+      "caseId": "R1-02",
+      "title": "R1_EXACT match, Auto_Reconciled"
+    },
+    {
+      "caseId": "R1-03",
+      "title": "R1_EXACT match, Auto_Reconciled"
+    },
+    {
+      "caseId": "R2-01",
+      "title": "R2_REFERENCE match, Auto_Reconciled"
+    },
+    {
+      "caseId": "R2-02",
+      "title": "R2_REFERENCE match, Auto_Reconciled"
+    },
+    {
+      "caseId": "R2-03",
+      "title": "R2_REFERENCE match, Auto_Reconciled"
+    },
+    {
+      "caseId": "R3-01",
+      "title": "R3_AMOUNT_DATE match, Pending_Review"
+    },
+    {
+      "caseId": "R3-02",
+      "title": "R3_AMOUNT_DATE match, Pending_Review"
+    },
+    {
+      "caseId": "R3-03",
+      "title": "R3_AMOUNT_DATE match, Pending_Review"
+    },
+    {
+      "caseId": "R4-01",
+      "title": "R4_AMOUNT_DIFFERENCE match, Pending_Review (bank received less than invoiced)"
+    },
+    {
+      "caseId": "R4-02",
+      "title": "R4_AMOUNT_DIFFERENCE match, Pending_Review (bank paid more than recorded)"
+    },
+    {
+      "caseId": "R4-03",
+      "title": "R4_AMOUNT_DIFFERENCE match, Pending_Review (bank received more than recorded)"
+    },
+    {
+      "caseId": "PD-01",
+      "title": "Ledger double posting: Potential_Duplicate and Ambiguous_Match"
+    },
+    {
+      "caseId": "PD-02",
+      "title": "Bank duplicate charge: Potential_Duplicate, both unmatched"
+    },
+    {
+      "caseId": "AMB-01",
+      "title": "One bank movement, two ledger candidates: Ambiguous_Match (R3)"
+    },
+    {
+      "caseId": "AMB-02",
+      "title": "One ledger movement, two bank candidates: Ambiguous_Match (R3)"
+    },
+    {
+      "caseId": "COL-01",
+      "title": "Bank reference reused: Reference_Collision, R1 pair held for review"
+    },
+    {
+      "caseId": "COL-02",
+      "title": "Ledger reference reused: Reference_Collision, R2 and R3 pairs held for review"
+    },
+    {
+      "caseId": "FEE-01",
+      "title": "Bank fee not recorded in the ledger: Possible_Bank_Fee"
+    },
+    {
+      "caseId": "FEE-02",
+      "title": "Bank fee not recorded in the ledger: Possible_Bank_Fee"
+    },
+    {
+      "caseId": "FEE-03",
+      "title": "Bank fee not recorded in the ledger: Possible_Bank_Fee"
+    },
+    {
+      "caseId": "UB-01",
+      "title": "Bank inflow not recorded in the ledger: Unmatched_Bank_Movement"
+    },
+    {
+      "caseId": "UB-02",
+      "title": "Bank outflow not recorded in the ledger: Unmatched_Bank_Movement"
+    },
+    {
+      "caseId": "UL-01",
+      "title": "Outstanding check: Unmatched_Ledger_Movement"
+    },
+    {
+      "caseId": "UL-02",
+      "title": "Deposit in transit: Unmatched_Ledger_Movement"
+    },
+    {
+      "caseId": "CM-01",
+      "title": "Bank row in USD, ledger in COP: Currency_Mismatch"
+    },
+    {
+      "caseId": "CM-02",
+      "title": "Bank row in EUR, ledger in COP: Currency_Mismatch"
+    },
+    {
+      "caseId": "VAL-B1",
+      "title": "Non-existent date: DATE_INVALID"
+    },
+    {
+      "caseId": "VAL-B2",
+      "title": "Amount in a regional format the profile does not use: AMOUNT_FORMAT_INVALID"
+    },
+    {
+      "caseId": "VAL-B3",
+      "title": "Zero amount under the default reject policy: AMOUNT_ZERO"
+    },
+    {
+      "caseId": "VAL-B4",
+      "title": "Currency not in the Currency_Table: CURRENCY_UNSUPPORTED"
+    },
+    {
+      "caseId": "VAL-B5",
+      "title": "Missing trailing field: COLUMN_COUNT_MISMATCH"
+    },
+    {
+      "caseId": "VAL-L1",
+      "title": "Debit and credit both filled: DEBIT_CREDIT_BOTH_FILLED"
+    },
+    {
+      "caseId": "VAL-L2",
+      "title": "Debit and credit both empty: DEBIT_CREDIT_BOTH_EMPTY"
+    },
+    {
+      "caseId": "VAL-L3",
+      "title": "Negative value in the debit column: NEGATIVE_IN_ABSOLUTE_COLUMN"
+    },
+    {
+      "caseId": "VAL-L4",
+      "title": "Three decimals for a scale-2 currency: PRECISION_EXCEEDS_SCALE"
+    }
+  ],
+  "rowErrors": [
+    {
+      "source": "bank",
+      "rowNumber": 12,
+      "caseId": "VAL-B3",
+      "code": "AMOUNT_ZERO",
+      "column": "Amount",
+      "originalValue": "0.00"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 15,
+      "caseId": "VAL-B4",
+      "code": "CURRENCY_UNSUPPORTED",
+      "column": "Currency",
+      "originalValue": "BRL"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 25,
+      "caseId": "VAL-B2",
+      "code": "AMOUNT_FORMAT_INVALID",
+      "column": "Amount",
+      "originalValue": "1.234.567,89"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 28,
+      "caseId": "VAL-B1",
+      "code": "DATE_INVALID",
+      "column": "Date",
+      "originalValue": "2026-02-30"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 35,
+      "caseId": "VAL-B5",
+      "code": "COLUMN_COUNT_MISMATCH"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 3,
+      "caseId": "VAL-L2",
+      "code": "DEBIT_CREDIT_BOTH_EMPTY",
+      "column": "Debit",
+      "originalValue": ""
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 3,
+      "caseId": "VAL-L2",
+      "code": "DEBIT_CREDIT_BOTH_EMPTY",
+      "column": "Credit",
+      "originalValue": ""
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 5,
+      "caseId": "VAL-L1",
+      "code": "DEBIT_CREDIT_BOTH_FILLED",
+      "column": "Debit",
+      "originalValue": "44987878.35"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 5,
+      "caseId": "VAL-L1",
+      "code": "DEBIT_CREDIT_BOTH_FILLED",
+      "column": "Credit",
+      "originalValue": "44987878.35"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 15,
+      "caseId": "VAL-L4",
+      "code": "PRECISION_EXCEEDS_SCALE",
+      "column": "Credit",
+      "originalValue": "6495396.735"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 29,
+      "caseId": "VAL-L3",
+      "code": "NEGATIVE_IN_ABSOLUTE_COLUMN",
+      "column": "Debit",
+      "originalValue": "-27429349.17"
+    }
+  ],
+  "importWarnings": [
+    {
+      "source": "bank",
+      "code": "DUPLICATE_ROW",
+      "rowNumbers": [
+        6,
+        7
+      ]
+    },
+    {
+      "source": "ledger",
+      "code": "DUPLICATE_ROW",
+      "rowNumbers": [
+        23,
+        24
+      ]
+    }
+  ],
+  "movements": [
+    {
+      "source": "bank",
+      "rowNumber": 2,
+      "caseId": "R1-01",
+      "externalId": "DEMO-TX-000001",
+      "date": "2026-01-08",
+      "signedAmount": {
+        "minorUnits": "1112586949",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "11125869.49",
+      "originalReference": "FV-0415",
+      "normalizedReference": "FV0415",
+      "description": "Transfer from Sierra Demo Energy",
+      "movementStatus": "Auto_Reconciled"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 3,
+      "caseId": "R4-03",
+      "externalId": "DEMO-TX-000002",
+      "date": "2026-01-09",
+      "signedAmount": {
+        "minorUnits": "3772952446",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "37729524.46",
+      "originalReference": "RC-4110",
+      "normalizedReference": "RC4110",
+      "description": "Transfer from Polaris Demo Media",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 4,
+      "caseId": "UB-01",
+      "externalId": "DEMO-TX-000003",
+      "date": "2026-01-09",
+      "signedAmount": {
+        "minorUnits": "241713337",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "2417133.37",
+      "originalReference": "TRF-78711",
+      "normalizedReference": "TRF78711",
+      "description": "Transfer from Sierra Demo Energy",
+      "movementStatus": "Unmatched"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 5,
+      "caseId": "R2-02",
+      "externalId": "DEMO-TX-000004",
+      "date": "2026-01-10",
+      "signedAmount": {
+        "minorUnits": "1635831674",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "16358316.74",
+      "originalReference": "TRF-45601",
+      "normalizedReference": "TRF45601",
+      "description": "Transfer from Vega Demo Pharma",
+      "movementStatus": "Auto_Reconciled"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 6,
+      "caseId": "PD-02",
+      "externalId": "DEMO-TX-000005",
+      "date": "2026-01-12",
+      "signedAmount": {
+        "minorUnits": "-4541206110",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "-45412061.10",
+      "originalReference": "POS-120840",
+      "normalizedReference": "POS120840",
+      "description": "Card payment Atlas Demo Builders",
+      "movementStatus": "Unmatched"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 7,
+      "caseId": "PD-02",
+      "externalId": "DEMO-TX-000006",
+      "date": "2026-01-12",
+      "signedAmount": {
+        "minorUnits": "-4541206110",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "-45412061.10",
+      "originalReference": "POS-120840",
+      "normalizedReference": "POS120840",
+      "description": "Card payment Atlas Demo Builders",
+      "movementStatus": "Unmatched"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 8,
+      "caseId": "R4-01",
+      "externalId": "DEMO-TX-000007",
+      "date": "2026-01-16",
+      "signedAmount": {
+        "minorUnits": "3897257679",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "38972576.79",
+      "originalReference": "FV-9956",
+      "normalizedReference": "FV9956",
+      "description": "Transfer from Sierra Demo Energy",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 9,
+      "caseId": "R3-03",
+      "externalId": "DEMO-TX-000008",
+      "date": "2026-01-18",
+      "signedAmount": {
+        "minorUnits": "-1416130133",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "-14161301.33",
+      "originalReference": "",
+      "normalizedReference": "",
+      "description": "Debit transfer Nimbus Demo Logistics",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 10,
+      "caseId": "R4-02",
+      "externalId": "DEMO-TX-000009",
+      "date": "2026-01-18",
+      "signedAmount": {
+        "minorUnits": "-2636938096",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "-26369380.96",
+      "originalReference": "CE-2084",
+      "normalizedReference": "CE2084",
+      "description": "Payment to Lumen Demo Studio",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 11,
+      "caseId": "R2-03",
+      "externalId": "DEMO-TX-000010",
+      "date": "2026-01-22",
+      "signedAmount": {
+        "minorUnits": "-1175290488",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "-11752904.88",
+      "originalReference": "CE-6294",
+      "normalizedReference": "CE6294",
+      "description": "Payment to Cobalt Demo Textiles",
+      "movementStatus": "Auto_Reconciled"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 13,
+      "caseId": "AMB-02",
+      "externalId": "DEMO-TX-000012",
+      "date": "2026-01-30",
+      "signedAmount": {
+        "minorUnits": "-4608888955",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "-46088889.55",
+      "originalReference": "",
+      "normalizedReference": "",
+      "description": "Payment to Sierra Demo Energy",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 14,
+      "caseId": "AMB-02",
+      "externalId": "DEMO-TX-000013",
+      "date": "2026-02-02",
+      "signedAmount": {
+        "minorUnits": "-4608888955",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "-46088889.55",
+      "originalReference": "",
+      "normalizedReference": "",
+      "description": "Payment to Orion Demo Foods",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 16,
+      "caseId": "FEE-01",
+      "externalId": "DEMO-TX-000015",
+      "date": "2026-02-05",
+      "signedAmount": {
+        "minorUnits": "-4420540",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "-44205.40",
+      "originalReference": "",
+      "normalizedReference": "",
+      "description": "Comisión manejo de cuenta",
+      "movementStatus": "Unmatched"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 17,
+      "caseId": "COL-01",
+      "externalId": "DEMO-TX-000016",
+      "date": "2026-02-06",
+      "signedAmount": {
+        "minorUnits": "406913371",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "4069133.71",
+      "originalReference": "LOTE-3370",
+      "normalizedReference": "LOTE3370",
+      "description": "Batch deposit Atlas Demo Builders",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 18,
+      "caseId": "CM-01",
+      "externalId": "DEMO-TX-000017",
+      "date": "2026-02-07",
+      "signedAmount": {
+        "minorUnits": "-186703",
+        "currency": "USD",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "-1867.03",
+      "originalReference": "IMP-6271",
+      "normalizedReference": "IMP6271",
+      "description": "Import payment Orion Demo Foods",
+      "movementStatus": "Unmatched"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 19,
+      "caseId": "AMB-01",
+      "externalId": "DEMO-TX-000018",
+      "date": "2026-02-10",
+      "signedAmount": {
+        "minorUnits": "2136222182",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "21362221.82",
+      "originalReference": "",
+      "normalizedReference": "",
+      "description": "Deposit Lumen Demo Studio",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 20,
+      "caseId": "COL-01",
+      "externalId": "DEMO-TX-000019",
+      "date": "2026-02-12",
+      "signedAmount": {
+        "minorUnits": "1708267843",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "17082678.43",
+      "originalReference": "lote 3370",
+      "normalizedReference": "LOTE3370",
+      "description": "Batch deposit Sierra Demo Energy",
+      "movementStatus": "Unmatched"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 21,
+      "caseId": "R3-01",
+      "externalId": "DEMO-TX-000020",
+      "date": "2026-02-13",
+      "signedAmount": {
+        "minorUnits": "29432252",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "294322.52",
+      "originalReference": "",
+      "normalizedReference": "",
+      "description": "Deposit Atlas Demo Builders",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 22,
+      "caseId": "FEE-02",
+      "externalId": "DEMO-TX-000021",
+      "date": "2026-02-19",
+      "signedAmount": {
+        "minorUnits": "-2259680",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "-22596.80",
+      "originalReference": "",
+      "normalizedReference": "",
+      "description": "GMF 4x1000",
+      "movementStatus": "Unmatched"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 23,
+      "caseId": "R2-01",
+      "externalId": "DEMO-TX-000022",
+      "date": "2026-02-21",
+      "signedAmount": {
+        "minorUnits": "1660619876",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "16606198.76",
+      "originalReference": "RC-9301",
+      "normalizedReference": "RC9301",
+      "description": "Transfer from Andes Demo Hardware",
+      "movementStatus": "Auto_Reconciled"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 24,
+      "caseId": "FEE-03",
+      "externalId": "DEMO-TX-000023",
+      "date": "2026-02-21",
+      "signedAmount": {
+        "minorUnits": "-2357654",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "-23576.54",
+      "originalReference": "",
+      "normalizedReference": "",
+      "description": "Wire transfer fee",
+      "movementStatus": "Unmatched"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 26,
+      "caseId": "R1-02",
+      "externalId": "DEMO-TX-000025",
+      "date": "2026-02-26",
+      "signedAmount": {
+        "minorUnits": "-2631596220",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "-26315962.20",
+      "originalReference": "CE-8937",
+      "normalizedReference": "CE8937",
+      "description": "Payment to Sierra Demo Energy",
+      "movementStatus": "Auto_Reconciled"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 27,
+      "caseId": "COL-02",
+      "externalId": "DEMO-TX-000026",
+      "date": "2026-02-28",
+      "signedAmount": {
+        "minorUnits": "-4109141989",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "-41091419.89",
+      "originalReference": "NOM-1656",
+      "normalizedReference": "NOM1656",
+      "description": "Payroll transfer Pulse Demo Payroll Services",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 29,
+      "caseId": "PD-01",
+      "externalId": "DEMO-TX-000028",
+      "date": "2026-03-01",
+      "signedAmount": {
+        "minorUnits": "3544299151",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "35442991.51",
+      "originalReference": "FV-0388",
+      "normalizedReference": "FV0388",
+      "description": "Transfer from Orion Demo Foods",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 30,
+      "caseId": "R3-02",
+      "externalId": "DEMO-TX-000029",
+      "date": "2026-03-05",
+      "signedAmount": {
+        "minorUnits": "624008273",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "6240082.73",
+      "originalReference": "TRF-39006",
+      "normalizedReference": "TRF39006",
+      "description": "Deposit Polaris Demo Media",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 31,
+      "caseId": "COL-02",
+      "externalId": "DEMO-TX-000030",
+      "date": "2026-03-05",
+      "signedAmount": {
+        "minorUnits": "-4688579934",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "-46885799.34",
+      "originalReference": "",
+      "normalizedReference": "",
+      "description": "Payroll batch transfer",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 32,
+      "caseId": "CM-02",
+      "externalId": "DEMO-TX-000031",
+      "date": "2026-03-09",
+      "signedAmount": {
+        "minorUnits": "198491",
+        "currency": "EUR",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "1984.91",
+      "originalReference": "EXP-1059",
+      "normalizedReference": "EXP1059",
+      "description": "Export receipt Polaris Demo Media",
+      "movementStatus": "Unmatched"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 33,
+      "caseId": "R1-03",
+      "externalId": "DEMO-TX-000032",
+      "date": "2026-03-10",
+      "signedAmount": {
+        "minorUnits": "3527264314",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "35272643.14",
+      "originalReference": "RC-6360",
+      "normalizedReference": "RC6360",
+      "description": "Transfer from Cobalt Demo Textiles",
+      "movementStatus": "Auto_Reconciled"
+    },
+    {
+      "source": "bank",
+      "rowNumber": 34,
+      "caseId": "UB-02",
+      "externalId": "DEMO-TX-000033",
+      "date": "2026-03-14",
+      "signedAmount": {
+        "minorUnits": "-2596499409",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "-25964994.09",
+      "originalReference": "POS-010039",
+      "normalizedReference": "POS010039",
+      "description": "Card purchase Cobalt Demo Textiles",
+      "movementStatus": "Unmatched"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 2,
+      "caseId": "R1-01",
+      "externalId": "DEMO-JE-00001",
+      "date": "2026-01-08",
+      "signedAmount": {
+        "minorUnits": "1112586949",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "11125869.49",
+      "originalReference": "FV-0415",
+      "normalizedReference": "FV0415",
+      "description": "Customer receipt FV-0415",
+      "movementStatus": "Auto_Reconciled"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 4,
+      "caseId": "R4-03",
+      "externalId": "DEMO-JE-00003",
+      "date": "2026-01-11",
+      "signedAmount": {
+        "minorUnits": "3772933550",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "37729335.50",
+      "originalReference": "RC-4110",
+      "normalizedReference": "RC4110",
+      "description": "Customer receipt RC-4110",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 6,
+      "caseId": "R2-02",
+      "externalId": "DEMO-JE-00005",
+      "date": "2026-01-12",
+      "signedAmount": {
+        "minorUnits": "1635831674",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "16358316.74",
+      "originalReference": "trf 45601",
+      "normalizedReference": "TRF45601",
+      "description": "Customer receipt TRF-45601",
+      "movementStatus": "Auto_Reconciled"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 7,
+      "caseId": "R3-03",
+      "externalId": "DEMO-JE-00006",
+      "date": "2026-01-15",
+      "signedAmount": {
+        "minorUnits": "-1416130133",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "14161301.33",
+      "originalReference": "CE-4598",
+      "normalizedReference": "CE4598",
+      "description": "Supplier payment CE-4598",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 8,
+      "caseId": "R4-01",
+      "externalId": "DEMO-JE-00007",
+      "date": "2026-01-16",
+      "signedAmount": {
+        "minorUnits": "3897480934",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "38974809.34",
+      "originalReference": "FV-9956",
+      "normalizedReference": "FV9956",
+      "description": "Customer receipt FV-9956",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 9,
+      "caseId": "R4-02",
+      "externalId": "DEMO-JE-00008",
+      "date": "2026-01-17",
+      "signedAmount": {
+        "minorUnits": "-2636494109",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "26364941.09",
+      "originalReference": "ce 2084",
+      "normalizedReference": "CE2084",
+      "description": "Supplier payment CE-2084",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 10,
+      "caseId": "UL-01",
+      "externalId": "DEMO-JE-00009",
+      "date": "2026-01-17",
+      "signedAmount": {
+        "minorUnits": "-1523276993",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "15232769.93",
+      "originalReference": "CH-666170",
+      "normalizedReference": "CH666170",
+      "description": "Check CH-666170 issued",
+      "movementStatus": "Unmatched"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 11,
+      "caseId": "R2-03",
+      "externalId": "DEMO-JE-00010",
+      "date": "2026-01-19",
+      "signedAmount": {
+        "minorUnits": "-1175290488",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "11752904.88",
+      "originalReference": "CE-6294",
+      "normalizedReference": "CE6294",
+      "description": "Supplier payment CE-6294",
+      "movementStatus": "Auto_Reconciled"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 12,
+      "caseId": "AMB-02",
+      "externalId": "DEMO-JE-00011",
+      "date": "2026-02-01",
+      "signedAmount": {
+        "minorUnits": "-4608888955",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "46088889.55",
+      "originalReference": "CE-2937",
+      "normalizedReference": "CE2937",
+      "description": "Supplier payment CE-2937",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 13,
+      "caseId": "COL-01",
+      "externalId": "DEMO-JE-00012",
+      "date": "2026-02-06",
+      "signedAmount": {
+        "minorUnits": "406913371",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "4069133.71",
+      "originalReference": "LOTE-3370",
+      "normalizedReference": "LOTE3370",
+      "description": "Batch deposit LOTE-3370",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 14,
+      "caseId": "CM-01",
+      "externalId": "DEMO-JE-00013",
+      "date": "2026-02-07",
+      "signedAmount": {
+        "minorUnits": "-407061216",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "4070612.16",
+      "originalReference": "IMP-6271",
+      "normalizedReference": "IMP6271",
+      "description": "Import invoice payment IMP-6271",
+      "movementStatus": "Unmatched"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 16,
+      "caseId": "AMB-01",
+      "externalId": "DEMO-JE-00015",
+      "date": "2026-02-09",
+      "signedAmount": {
+        "minorUnits": "2136222182",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "21362221.82",
+      "originalReference": "FV-4588",
+      "normalizedReference": "FV4588",
+      "description": "Customer receipt FV-4588",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 17,
+      "caseId": "UL-02",
+      "externalId": "DEMO-JE-00016",
+      "date": "2026-02-10",
+      "signedAmount": {
+        "minorUnits": "1685905585",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "16859055.85",
+      "originalReference": "RC-6077",
+      "normalizedReference": "RC6077",
+      "description": "Deposit in transit RC-6077",
+      "movementStatus": "Unmatched"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 18,
+      "caseId": "R3-01",
+      "externalId": "DEMO-JE-00017",
+      "date": "2026-02-12",
+      "signedAmount": {
+        "minorUnits": "29432252",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "294322.52",
+      "originalReference": "FV-8953",
+      "normalizedReference": "FV8953",
+      "description": "Customer receipt FV-8953",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 19,
+      "caseId": "AMB-01",
+      "externalId": "DEMO-JE-00018",
+      "date": "2026-02-12",
+      "signedAmount": {
+        "minorUnits": "2136222182",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "21362221.82",
+      "originalReference": "FV-3010",
+      "normalizedReference": "FV3010",
+      "description": "Customer receipt FV-3010",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 20,
+      "caseId": "R2-01",
+      "externalId": "DEMO-JE-00019",
+      "date": "2026-02-20",
+      "signedAmount": {
+        "minorUnits": "1660619876",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "16606198.76",
+      "originalReference": "RC-9301",
+      "normalizedReference": "RC9301",
+      "description": "Customer receipt RC-9301",
+      "movementStatus": "Auto_Reconciled"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 21,
+      "caseId": "R1-02",
+      "externalId": "DEMO-JE-00020",
+      "date": "2026-02-26",
+      "signedAmount": {
+        "minorUnits": "-2631596220",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "26315962.20",
+      "originalReference": "ce 8937",
+      "normalizedReference": "CE8937",
+      "description": "Supplier payment CE-8937",
+      "movementStatus": "Auto_Reconciled"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 22,
+      "caseId": "COL-02",
+      "externalId": "DEMO-JE-00021",
+      "date": "2026-02-26",
+      "signedAmount": {
+        "minorUnits": "-4109141989",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "41091419.89",
+      "originalReference": "NOM-1656",
+      "normalizedReference": "NOM1656",
+      "description": "Payroll payment NOM-1656",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 23,
+      "caseId": "PD-01",
+      "externalId": "DEMO-JE-00022",
+      "date": "2026-03-01",
+      "signedAmount": {
+        "minorUnits": "3544299151",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "35442991.51",
+      "originalReference": "FV-0388",
+      "normalizedReference": "FV0388",
+      "description": "Customer receipt FV-0388",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 24,
+      "caseId": "PD-01",
+      "externalId": "DEMO-JE-00023",
+      "date": "2026-03-01",
+      "signedAmount": {
+        "minorUnits": "3544299151",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "35442991.51",
+      "originalReference": "FV-0388",
+      "normalizedReference": "FV0388",
+      "description": "Customer receipt FV-0388",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 25,
+      "caseId": "COL-02",
+      "externalId": "DEMO-JE-00024",
+      "date": "2026-03-04",
+      "signedAmount": {
+        "minorUnits": "-4688579934",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Outflow",
+      "originalAmountText": "46885799.34",
+      "originalReference": "NOM-1656",
+      "normalizedReference": "NOM1656",
+      "description": "Payroll payment NOM-1656 second batch",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 26,
+      "caseId": "R3-02",
+      "externalId": "DEMO-JE-00025",
+      "date": "2026-03-07",
+      "signedAmount": {
+        "minorUnits": "624008273",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "6240082.73",
+      "originalReference": "RC-8243",
+      "normalizedReference": "RC8243",
+      "description": "Customer receipt RC-8243",
+      "movementStatus": "Pending_Review"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 27,
+      "caseId": "CM-02",
+      "externalId": "DEMO-JE-00026",
+      "date": "2026-03-09",
+      "signedAmount": {
+        "minorUnits": "3583309715",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "35833097.15",
+      "originalReference": "EXP-1059",
+      "normalizedReference": "EXP1059",
+      "description": "Export invoice receipt EXP-1059",
+      "movementStatus": "Unmatched"
+    },
+    {
+      "source": "ledger",
+      "rowNumber": 28,
+      "caseId": "R1-03",
+      "externalId": "DEMO-JE-00027",
+      "date": "2026-03-10",
+      "signedAmount": {
+        "minorUnits": "3527264314",
+        "currency": "COP",
+        "scale": 2
+      },
+      "direction": "Inflow",
+      "originalAmountText": "35272643.14",
+      "originalReference": "RC-6360",
+      "normalizedReference": "RC6360",
+      "description": "Customer receipt RC-6360",
+      "movementStatus": "Auto_Reconciled"
+    }
+  ],
+  "matches": [
+    {
+      "caseId": "R1-01",
+      "ruleId": "R1_EXACT",
+      "status": "Auto_Reconciled",
+      "confidenceLevel": "High",
+      "bank": {
+        "source": "bank",
+        "rowNumber": 2
+      },
+      "ledger": {
+        "source": "ledger",
+        "rowNumber": 2
+      },
+      "amountDifference": {
+        "minorUnits": "0",
+        "currency": "COP",
+        "scale": 2
+      },
+      "dateDifferenceDays": 0,
+      "referenceMatchKind": "Exact"
+    },
+    {
+      "caseId": "COL-01",
+      "ruleId": "R1_EXACT",
+      "status": "Pending_Review",
+      "confidenceLevel": "High",
+      "bank": {
+        "source": "bank",
+        "rowNumber": 17
+      },
+      "ledger": {
+        "source": "ledger",
+        "rowNumber": 13
+      },
+      "amountDifference": {
+        "minorUnits": "0",
+        "currency": "COP",
+        "scale": 2
+      },
+      "dateDifferenceDays": 0,
+      "referenceMatchKind": "Exact"
+    },
+    {
+      "caseId": "R1-02",
+      "ruleId": "R1_EXACT",
+      "status": "Auto_Reconciled",
+      "confidenceLevel": "High",
+      "bank": {
+        "source": "bank",
+        "rowNumber": 26
+      },
+      "ledger": {
+        "source": "ledger",
+        "rowNumber": 21
+      },
+      "amountDifference": {
+        "minorUnits": "0",
+        "currency": "COP",
+        "scale": 2
+      },
+      "dateDifferenceDays": 0,
+      "referenceMatchKind": "Normalized"
+    },
+    {
+      "caseId": "PD-01",
+      "ruleId": "R1_EXACT",
+      "status": "Pending_Review",
+      "confidenceLevel": "High",
+      "bank": {
+        "source": "bank",
+        "rowNumber": 29
+      },
+      "ledger": {
+        "source": "ledger",
+        "rowNumber": 23
+      },
+      "amountDifference": {
+        "minorUnits": "0",
+        "currency": "COP",
+        "scale": 2
+      },
+      "dateDifferenceDays": 0,
+      "referenceMatchKind": "Exact"
+    },
+    {
+      "caseId": "PD-01",
+      "ruleId": "R1_EXACT",
+      "status": "Pending_Review",
+      "confidenceLevel": "High",
+      "bank": {
+        "source": "bank",
+        "rowNumber": 29
+      },
+      "ledger": {
+        "source": "ledger",
+        "rowNumber": 24
+      },
+      "amountDifference": {
+        "minorUnits": "0",
+        "currency": "COP",
+        "scale": 2
+      },
+      "dateDifferenceDays": 0,
+      "referenceMatchKind": "Exact"
+    },
+    {
+      "caseId": "R1-03",
+      "ruleId": "R1_EXACT",
+      "status": "Auto_Reconciled",
+      "confidenceLevel": "High",
+      "bank": {
+        "source": "bank",
+        "rowNumber": 33
+      },
+      "ledger": {
+        "source": "ledger",
+        "rowNumber": 28
+      },
+      "amountDifference": {
+        "minorUnits": "0",
+        "currency": "COP",
+        "scale": 2
+      },
+      "dateDifferenceDays": 0,
+      "referenceMatchKind": "Exact"
+    },
+    {
+      "caseId": "R2-02",
+      "ruleId": "R2_REFERENCE",
+      "status": "Auto_Reconciled",
+      "confidenceLevel": "Medium",
+      "bank": {
+        "source": "bank",
+        "rowNumber": 5
+      },
+      "ledger": {
+        "source": "ledger",
+        "rowNumber": 6
+      },
+      "amountDifference": {
+        "minorUnits": "0",
+        "currency": "COP",
+        "scale": 2
+      },
+      "dateDifferenceDays": -2,
+      "referenceMatchKind": "Normalized"
+    },
+    {
+      "caseId": "R2-03",
+      "ruleId": "R2_REFERENCE",
+      "status": "Auto_Reconciled",
+      "confidenceLevel": "Medium",
+      "bank": {
+        "source": "bank",
+        "rowNumber": 11
+      },
+      "ledger": {
+        "source": "ledger",
+        "rowNumber": 11
+      },
+      "amountDifference": {
+        "minorUnits": "0",
+        "currency": "COP",
+        "scale": 2
+      },
+      "dateDifferenceDays": 3,
+      "referenceMatchKind": "Exact"
+    },
+    {
+      "caseId": "R2-01",
+      "ruleId": "R2_REFERENCE",
+      "status": "Auto_Reconciled",
+      "confidenceLevel": "Medium",
+      "bank": {
+        "source": "bank",
+        "rowNumber": 23
+      },
+      "ledger": {
+        "source": "ledger",
+        "rowNumber": 20
+      },
+      "amountDifference": {
+        "minorUnits": "0",
+        "currency": "COP",
+        "scale": 2
+      },
+      "dateDifferenceDays": 1,
+      "referenceMatchKind": "Exact"
+    },
+    {
+      "caseId": "COL-02",
+      "ruleId": "R2_REFERENCE",
+      "status": "Pending_Review",
+      "confidenceLevel": "Medium",
+      "bank": {
+        "source": "bank",
+        "rowNumber": 27
+      },
+      "ledger": {
+        "source": "ledger",
+        "rowNumber": 22
+      },
+      "amountDifference": {
+        "minorUnits": "0",
+        "currency": "COP",
+        "scale": 2
+      },
+      "dateDifferenceDays": 2,
+      "referenceMatchKind": "Exact"
+    },
+    {
+      "caseId": "R3-03",
+      "ruleId": "R3_AMOUNT_DATE",
+      "status": "Pending_Review",
+      "confidenceLevel": "Low",
+      "bank": {
+        "source": "bank",
+        "rowNumber": 9
+      },
+      "ledger": {
+        "source": "ledger",
+        "rowNumber": 7
+      },
+      "amountDifference": {
+        "minorUnits": "0",
+        "currency": "COP",
+        "scale": 2
+      },
+      "dateDifferenceDays": 3
+    },
+    {
+      "caseId": "AMB-02",
+      "ruleId": "R3_AMOUNT_DATE",
+      "status": "Pending_Review",
+      "confidenceLevel": "Low",
+      "bank": {
+        "source": "bank",
+        "rowNumber": 13
+      },
+      "ledger": {
+        "source": "ledger",
+        "rowNumber": 12
+      },
+      "amountDifference": {
+        "minorUnits": "0",
+        "currency": "COP",
+        "scale": 2
+      },
+      "dateDifferenceDays": -2
+    },
+    {
+      "caseId": "AMB-02",
+      "ruleId": "R3_AMOUNT_DATE",
+      "status": "Pending_Review",
+      "confidenceLevel": "Low",
+      "bank": {
+        "source": "bank",
+        "rowNumber": 14
+      },
+      "ledger": {
+        "source": "ledger",
+        "rowNumber": 12
+      },
+      "amountDifference": {
+        "minorUnits": "0",
+        "currency": "COP",
+        "scale": 2
+      },
+      "dateDifferenceDays": 1
+    },
+    {
+      "caseId": "AMB-01",
+      "ruleId": "R3_AMOUNT_DATE",
+      "status": "Pending_Review",
+      "confidenceLevel": "Low",
+      "bank": {
+        "source": "bank",
+        "rowNumber": 19
+      },
+      "ledger": {
+        "source": "ledger",
+        "rowNumber": 16
+      },
+      "amountDifference": {
+        "minorUnits": "0",
+        "currency": "COP",
+        "scale": 2
+      },
+      "dateDifferenceDays": 1
+    },
+    {
+      "caseId": "AMB-01",
+      "ruleId": "R3_AMOUNT_DATE",
+      "status": "Pending_Review",
+      "confidenceLevel": "Low",
+      "bank": {
+        "source": "bank",
+        "rowNumber": 19
+      },
+      "ledger": {
+        "source": "ledger",
+        "rowNumber": 19
+      },
+      "amountDifference": {
+        "minorUnits": "0",
+        "currency": "COP",
+        "scale": 2
+      },
+      "dateDifferenceDays": -2
+    },
+    {
+      "caseId": "R3-01",
+      "ruleId": "R3_AMOUNT_DATE",
+      "status": "Pending_Review",
+      "confidenceLevel": "Low",
+      "bank": {
+        "source": "bank",
+        "rowNumber": 21
+      },
+      "ledger": {
+        "source": "ledger",
+        "rowNumber": 18
+      },
+      "amountDifference": {
+        "minorUnits": "0",
+        "currency": "COP",
+        "scale": 2
+      },
+      "dateDifferenceDays": 1
+    },
+    {
+      "caseId": "R3-02",
+      "ruleId": "R3_AMOUNT_DATE",
+      "status": "Pending_Review",
+      "confidenceLevel": "Low",
+      "bank": {
+        "source": "bank",
+        "rowNumber": 30
+      },
+      "ledger": {
+        "source": "ledger",
+        "rowNumber": 26
+      },
+      "amountDifference": {
+        "minorUnits": "0",
+        "currency": "COP",
+        "scale": 2
+      },
+      "dateDifferenceDays": -2
+    },
+    {
+      "caseId": "COL-02",
+      "ruleId": "R3_AMOUNT_DATE",
+      "status": "Pending_Review",
+      "confidenceLevel": "Low",
+      "bank": {
+        "source": "bank",
+        "rowNumber": 31
+      },
+      "ledger": {
+        "source": "ledger",
+        "rowNumber": 25
+      },
+      "amountDifference": {
+        "minorUnits": "0",
+        "currency": "COP",
+        "scale": 2
+      },
+      "dateDifferenceDays": 1
+    },
+    {
+      "caseId": "R4-03",
+      "ruleId": "R4_AMOUNT_DIFFERENCE",
+      "status": "Pending_Review",
+      "confidenceLevel": "Low",
+      "bank": {
+        "source": "bank",
+        "rowNumber": 3
+      },
+      "ledger": {
+        "source": "ledger",
+        "rowNumber": 4
+      },
+      "amountDifference": {
+        "minorUnits": "18896",
+        "currency": "COP",
+        "scale": 2
+      },
+      "dateDifferenceDays": -2,
+      "referenceMatchKind": "Exact"
+    },
+    {
+      "caseId": "R4-01",
+      "ruleId": "R4_AMOUNT_DIFFERENCE",
+      "status": "Pending_Review",
+      "confidenceLevel": "Low",
+      "bank": {
+        "source": "bank",
+        "rowNumber": 8
+      },
+      "ledger": {
+        "source": "ledger",
+        "rowNumber": 8
+      },
+      "amountDifference": {
+        "minorUnits": "-223255",
+        "currency": "COP",
+        "scale": 2
+      },
+      "dateDifferenceDays": 0,
+      "referenceMatchKind": "Exact"
+    },
+    {
+      "caseId": "R4-02",
+      "ruleId": "R4_AMOUNT_DIFFERENCE",
+      "status": "Pending_Review",
+      "confidenceLevel": "Low",
+      "bank": {
+        "source": "bank",
+        "rowNumber": 10
+      },
+      "ledger": {
+        "source": "ledger",
+        "rowNumber": 9
+      },
+      "amountDifference": {
+        "minorUnits": "-443987",
+        "currency": "COP",
+        "scale": 2
+      },
+      "dateDifferenceDays": 1,
+      "referenceMatchKind": "Normalized"
+    }
+  ],
+  "anomalies": [
+    {
+      "caseId": "AMB-02",
+      "type": "Ambiguous_Match",
+      "movements": [
+        {
+          "source": "bank",
+          "rowNumber": 13
+        },
+        {
+          "source": "bank",
+          "rowNumber": 14
+        },
+        {
+          "source": "ledger",
+          "rowNumber": 12
+        }
+      ]
+    },
+    {
+      "caseId": "AMB-01",
+      "type": "Ambiguous_Match",
+      "movements": [
+        {
+          "source": "bank",
+          "rowNumber": 19
+        },
+        {
+          "source": "ledger",
+          "rowNumber": 16
+        },
+        {
+          "source": "ledger",
+          "rowNumber": 19
+        }
+      ]
+    },
+    {
+      "caseId": "PD-01",
+      "type": "Ambiguous_Match",
+      "movements": [
+        {
+          "source": "bank",
+          "rowNumber": 29
+        },
+        {
+          "source": "ledger",
+          "rowNumber": 23
+        },
+        {
+          "source": "ledger",
+          "rowNumber": 24
+        }
+      ]
+    },
+    {
+      "caseId": "R4-03",
+      "type": "Amount_Difference",
+      "movements": [
+        {
+          "source": "bank",
+          "rowNumber": 3
+        },
+        {
+          "source": "ledger",
+          "rowNumber": 4
+        }
+      ]
+    },
+    {
+      "caseId": "R4-01",
+      "type": "Amount_Difference",
+      "movements": [
+        {
+          "source": "bank",
+          "rowNumber": 8
+        },
+        {
+          "source": "ledger",
+          "rowNumber": 8
+        }
+      ]
+    },
+    {
+      "caseId": "R4-02",
+      "type": "Amount_Difference",
+      "movements": [
+        {
+          "source": "bank",
+          "rowNumber": 10
+        },
+        {
+          "source": "ledger",
+          "rowNumber": 9
+        }
+      ]
+    },
+    {
+      "caseId": "CM-01",
+      "type": "Currency_Mismatch",
+      "movements": [
+        {
+          "source": "bank",
+          "rowNumber": 18
+        },
+        {
+          "source": "ledger",
+          "rowNumber": 14
+        }
+      ]
+    },
+    {
+      "caseId": "CM-02",
+      "type": "Currency_Mismatch",
+      "movements": [
+        {
+          "source": "bank",
+          "rowNumber": 32
+        },
+        {
+          "source": "ledger",
+          "rowNumber": 27
+        }
+      ]
+    },
+    {
+      "caseId": "FEE-01",
+      "type": "Possible_Bank_Fee",
+      "movements": [
+        {
+          "source": "bank",
+          "rowNumber": 16
+        }
+      ]
+    },
+    {
+      "caseId": "FEE-02",
+      "type": "Possible_Bank_Fee",
+      "movements": [
+        {
+          "source": "bank",
+          "rowNumber": 22
+        }
+      ]
+    },
+    {
+      "caseId": "FEE-03",
+      "type": "Possible_Bank_Fee",
+      "movements": [
+        {
+          "source": "bank",
+          "rowNumber": 24
+        }
+      ]
+    },
+    {
+      "caseId": "PD-02",
+      "type": "Potential_Duplicate",
+      "movements": [
+        {
+          "source": "bank",
+          "rowNumber": 6
+        },
+        {
+          "source": "bank",
+          "rowNumber": 7
+        }
+      ]
+    },
+    {
+      "caseId": "PD-01",
+      "type": "Potential_Duplicate",
+      "movements": [
+        {
+          "source": "ledger",
+          "rowNumber": 23
+        },
+        {
+          "source": "ledger",
+          "rowNumber": 24
+        }
+      ]
+    },
+    {
+      "caseId": "COL-01",
+      "type": "Reference_Collision",
+      "movements": [
+        {
+          "source": "bank",
+          "rowNumber": 17
+        },
+        {
+          "source": "bank",
+          "rowNumber": 20
+        }
+      ]
+    },
+    {
+      "caseId": "COL-02",
+      "type": "Reference_Collision",
+      "movements": [
+        {
+          "source": "ledger",
+          "rowNumber": 22
+        },
+        {
+          "source": "ledger",
+          "rowNumber": 25
+        }
+      ]
+    },
+    {
+      "caseId": "UB-01",
+      "type": "Unmatched_Bank_Movement",
+      "movements": [
+        {
+          "source": "bank",
+          "rowNumber": 4
+        }
+      ]
+    },
+    {
+      "caseId": "PD-02",
+      "type": "Unmatched_Bank_Movement",
+      "movements": [
+        {
+          "source": "bank",
+          "rowNumber": 6
+        }
+      ]
+    },
+    {
+      "caseId": "PD-02",
+      "type": "Unmatched_Bank_Movement",
+      "movements": [
+        {
+          "source": "bank",
+          "rowNumber": 7
+        }
+      ]
+    },
+    {
+      "caseId": "CM-01",
+      "type": "Unmatched_Bank_Movement",
+      "movements": [
+        {
+          "source": "bank",
+          "rowNumber": 18
+        }
+      ]
+    },
+    {
+      "caseId": "COL-01",
+      "type": "Unmatched_Bank_Movement",
+      "movements": [
+        {
+          "source": "bank",
+          "rowNumber": 20
+        }
+      ]
+    },
+    {
+      "caseId": "CM-02",
+      "type": "Unmatched_Bank_Movement",
+      "movements": [
+        {
+          "source": "bank",
+          "rowNumber": 32
+        }
+      ]
+    },
+    {
+      "caseId": "UB-02",
+      "type": "Unmatched_Bank_Movement",
+      "movements": [
+        {
+          "source": "bank",
+          "rowNumber": 34
+        }
+      ]
+    },
+    {
+      "caseId": "UL-01",
+      "type": "Unmatched_Ledger_Movement",
+      "movements": [
+        {
+          "source": "ledger",
+          "rowNumber": 10
+        }
+      ]
+    },
+    {
+      "caseId": "CM-01",
+      "type": "Unmatched_Ledger_Movement",
+      "movements": [
+        {
+          "source": "ledger",
+          "rowNumber": 14
+        }
+      ]
+    },
+    {
+      "caseId": "UL-02",
+      "type": "Unmatched_Ledger_Movement",
+      "movements": [
+        {
+          "source": "ledger",
+          "rowNumber": 17
+        }
+      ]
+    },
+    {
+      "caseId": "CM-02",
+      "type": "Unmatched_Ledger_Movement",
+      "movements": [
+        {
+          "source": "ledger",
+          "rowNumber": 27
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "matchesByRule": {
+      "R1_EXACT": 6,
+      "R2_REFERENCE": 4,
+      "R3_AMOUNT_DATE": 8,
+      "R4_AMOUNT_DIFFERENCE": 3
+    },
+    "matchesByStatus": {
+      "Auto_Reconciled": 6,
+      "Pending_Review": 15
+    },
+    "anomaliesByType": {
+      "Ambiguous_Match": 3,
+      "Amount_Difference": 3,
+      "Currency_Mismatch": 2,
+      "Possible_Bank_Fee": 3,
+      "Potential_Duplicate": 2,
+      "Reference_Collision": 2,
+      "Unmatched_Bank_Movement": 7,
+      "Unmatched_Ledger_Movement": 4
+    },
+    "movementStatusBySource": {
+      "bank": {
+        "Auto_Reconciled": 6,
+        "Pending_Review": 13,
+        "Unmatched": 10
+      },
+      "ledger": {
+        "Auto_Reconciled": 6,
+        "Pending_Review": 14,
+        "Unmatched": 4
+      }
+    },
+    "rowErrorsByCode": {
+      "AMOUNT_FORMAT_INVALID": 1,
+      "AMOUNT_ZERO": 1,
+      "COLUMN_COUNT_MISMATCH": 1,
+      "CURRENCY_UNSUPPORTED": 1,
+      "DATE_INVALID": 1,
+      "DEBIT_CREDIT_BOTH_EMPTY": 2,
+      "DEBIT_CREDIT_BOTH_FILLED": 2,
+      "NEGATIVE_IN_ABSOLUTE_COLUMN": 1,
+      "PRECISION_EXCEEDS_SCALE": 1
+    },
+    "validationErrorRows": 9
+  }
+}

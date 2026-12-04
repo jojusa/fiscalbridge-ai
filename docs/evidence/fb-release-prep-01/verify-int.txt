@@ -1,0 +1,13 @@
+
+> fiscalbridge-ai@0.0.0 test:int
+> vitest run --project int
+
+
+ RUN  v5.1.2 <repo>
+
+
+ Test Files  8 passed (8)
+      Tests  89 passed (89)
+   Start at  14:23:58
+   Duration  2.53s (tests 51%, import 32%, transform 16%, worker 1%)
+

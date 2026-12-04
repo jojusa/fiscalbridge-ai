@@ -1,0 +1,16 @@
+publishable files: 527 (text files scanned: 527)
+  (root files): 19
+  .kiro: 10
+  apps: 178
+  docs: 98
+  examples: 8
+  fixtures: 3
+  packages: 164
+  scripts: 37
+  test-support: 3
+  tests: 7
+structural problems: 0
+private terms checked: 0 (values are not printed)
+privacy findings: 0
+list written to reports/publication/publish-list.txt (local, not published)
+RESULT: PASS

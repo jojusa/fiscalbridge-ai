@@ -1,0 +1,18 @@
+# Optional override for compose.yaml (FB-PACK-PORT-01). Demo with synthetic data.
+#
+# Use it when `docker compose up` fails with
+#   "all predefined address pools have been fully subnetted"
+# That error means the Docker daemon has no free subnet left for a new network. This override puts the
+# service on Docker's default bridge instead of creating `fiscalbridge-net`, so no new network is needed.
+# Nothing else changes: same image, same limits, same published port.
+#
+#   docker compose -f compose.yaml -f compose.bridge.yaml up -d --build
+#   docker compose -f compose.yaml -f compose.bridge.yaml down
+#
+# Not for P1: the PostgreSQL service will need a user-defined network to reach the app by name.
+services:
+  fiscalbridge-web:
+    network_mode: bridge
+    networks: !reset null
+
+networks: !reset {}

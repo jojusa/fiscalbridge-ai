@@ -1,0 +1,23 @@
+{
+  "name": "@fiscalbridge/anomaly-analysis",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Deterministic and validated AI explanations of reconciliation anomalies for FiscalBridge AI.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@fiscalbridge/financial-contracts": "0.0.0"
+  }
+}

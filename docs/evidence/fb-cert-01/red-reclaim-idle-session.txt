@@ -1,0 +1,66 @@
+
+ RUN  v5.1.2 <repo>
+
+ ÔØ» |unit| packages/reconciliation-application/src/use-cases/session.test.ts (20 tests | 4 failed) 54ms
+   ÔØ» reclaimIdleSession (Requirement 14.10, FB-CERT-01) (4)
+     ├ù erases the least recently active session idle for at least the grace period, audited as CAPACITY_RECLAIMED 5ms
+     ├ù never erases a session active within the grace period 1ms
+     ├ù keeps a session re-activated between listing and erasure and tries the next candidate 1ms
+     ├ù rejects a non-positive grace period as a configuration error 1ms
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ» Failed Tests 4 ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»
+
+ FAIL  |unit| packages/reconciliation-application/src/use-cases/session.test.ts > reclaimIdleSession (Requirement 14.10, FB-CERT-01) > erases the least recently active session idle for at least the grace period, audited as CAPACITY_RECLAIMED
+TypeError: reclaimIdleSession is not a function
+ ÔØ» packages/reconciliation-application/src/use-cases/session.test.ts:190:18
+    188|     repo.seed(older, ["import", "run"]);
+    189|     const now = clock.advance({ minutes: 11 }); // older idle 12 min, ÔÇª
+    190|     expect(await reclaimIdleSession(deps, { idleMs: GRACE_MS })).toEquÔÇª
+       |                  ^
+    191|     expect(repo.sessions.has(older)).toBe(false);
+    192|     expect(repo.otherData.has(older)).toBe(false);
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[1/4]ÔÄ»
+
+ FAIL  |unit| packages/reconciliation-application/src/use-cases/session.test.ts > reclaimIdleSession (Requirement 14.10, FB-CERT-01) > never erases a session active within the grace period
+TypeError: reclaimIdleSession is not a function
+ ÔØ» packages/reconciliation-application/src/use-cases/session.test.ts:200:18
+    198|     const id = await newSessionId();
+    199|     clock.advance(GRACE_MS - 1);
+    200|     expect(await reclaimIdleSession(deps, { idleMs: GRACE_MS })).toEquÔÇª
+       |                  ^
+    201|     expect(repo.sessions.has(id)).toBe(true);
+    202|     expect(repo.audit.has(id)).toBe(false);
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[2/4]ÔÄ»
+
+ FAIL  |unit| packages/reconciliation-application/src/use-cases/session.test.ts > reclaimIdleSession (Requirement 14.10, FB-CERT-01) > keeps a session re-activated between listing and erasure and tries the next candidate
+TypeError: reclaimIdleSession is not a function
+ ÔØ» packages/reconciliation-application/src/use-cases/session.test.ts:216:18
+    214|       repo.sessions.set(sessionId, { sessionId, createdAt: START, lastÔÇª
+    215|     };
+    216|     expect(await reclaimIdleSession(deps, { idleMs: GRACE_MS })).toEquÔÇª
+       |                  ^
+    217|     expect(repo.sessions.has(first)).toBe(true);
+    218|     expect(repo.sessions.has(second)).toBe(false);
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[3/4]ÔÄ»
+
+ FAIL  |unit| packages/reconciliation-application/src/use-cases/session.test.ts > reclaimIdleSession (Requirement 14.10, FB-CERT-01) > rejects a non-positive grace period as a configuration error
+TypeError: reclaimIdleSession is not a function
+ ÔØ» packages/reconciliation-application/src/use-cases/session.test.ts:222:18
+    220|
+    221|   it("rejects a non-positive grace period as a configuration error", aÔÇª
+    222|     await expect(reclaimIdleSession(deps, { idleMs: 0 })).rejects.toThÔÇª
+       |                  ^
+    223|   });
+    224| });
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[4/4]ÔÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 16 passed (20)
+   Start at  21:26:10
+   Duration  1.38s (import 58%, transform 34%, tests 6%, worker 2%)
+

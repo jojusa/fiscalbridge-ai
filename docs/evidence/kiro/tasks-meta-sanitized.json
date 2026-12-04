@@ -1,0 +1,477 @@
+{
+  "note": "Sanitized copy of .kiro/specs/fiscalbridge-ai/tasks.meta.json. Execution and chat-session identifiers are not included.",
+  "taskKeys": 84,
+  "events": 220,
+  "pbtResults": {
+    "2.2 Write property test for Money arithmetic exactness": {
+      "status": "passed",
+      "lastRunUtc": "2026-12-01T03:53:13.088Z"
+    },
+    "2.3 Write property test for Money currency and scale guard": {
+      "status": "passed",
+      "lastRunUtc": "2026-12-01T03:53:19.144Z"
+    },
+    "2.4 Write property test for Money format/parse round-trip": {
+      "status": "passed",
+      "lastRunUtc": "2026-12-01T03:53:25.950Z"
+    },
+    "5.7 Write property test for no reuse": {
+      "status": "passed",
+      "lastRunUtc": "2026-12-01T12:56:27.930Z"
+    },
+    "5.10 Write property test for determinism": {
+      "status": "passed",
+      "lastRunUtc": "2026-12-01T12:57:16.871Z"
+    },
+    "5.14 Write property test for totals consistency": {
+      "status": "passed",
+      "lastRunUtc": "2026-12-01T12:57:26.720Z"
+    },
+    "5.8 Write property test for no auto-approval of ambiguity": {
+      "status": "passed",
+      "lastRunUtc": "2026-12-01T12:57:50.679Z"
+    },
+    "5.9 Write property test for safe auto-reconciliation": {
+      "status": "passed",
+      "lastRunUtc": "2026-12-01T12:59:35.344Z"
+    },
+    "5.16 Write property test for ambiguity non-bypass": {
+      "status": "passed",
+      "lastRunUtc": "2026-12-01T13:03:13.433Z"
+    },
+    "6.2 Write property test for state invariant under decision sequences": {
+      "status": "passed",
+      "lastRunUtc": "2026-12-01T13:11:18.775Z"
+    },
+    "7.3 Write property test for exact value preservation": {
+      "status": "passed",
+      "lastRunUtc": "2026-12-01T13:35:52.338Z"
+    },
+    "9.9 Write property test for concurrency single-winner": {
+      "status": "passed",
+      "lastRunUtc": "2026-12-01T15:20:38.870Z"
+    }
+  },
+  "executionHistory": {
+    "1.1 Create Kiro steering files": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:16.827Z",
+      "lastUtc": "2026-12-01T02:57:00.399Z"
+    },
+    "1.2 Initialize repository root": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:17.159Z",
+      "lastUtc": "2026-12-01T02:57:00.542Z"
+    },
+    "1.3 Configure TypeScript, Vitest, fast-check and ESLint": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:18.028Z",
+      "lastUtc": "2026-12-01T03:06:35.675Z"
+    },
+    "1.4 Create package skeletons": {
+      "events": 6,
+      "firstUtc": "2026-12-01T01:34:18.155Z",
+      "lastUtc": "2026-12-01T03:40:17.792Z"
+    },
+    "1.5 Implement dependency-rule and forbidden-API gates": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:18.260Z",
+      "lastUtc": "2026-12-01T03:48:00.890Z"
+    },
+    "2.1 Implement Money module and Currency_Table": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:18.356Z",
+      "lastUtc": "2026-12-01T03:51:38.960Z"
+    },
+    "2.2 Write property test for Money arithmetic exactness": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:18.497Z",
+      "lastUtc": "2026-12-01T04:55:00.252Z"
+    },
+    "2.3 Write property test for Money currency and scale guard": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:18.619Z",
+      "lastUtc": "2026-12-01T04:55:00.348Z"
+    },
+    "2.4 Write property test for Money format/parse round-trip": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:18.734Z",
+      "lastUtc": "2026-12-01T04:55:01.127Z"
+    },
+    "2.5 Implement Zod contract schemas, validator and hashing helpers": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:18.844Z",
+      "lastUtc": "2026-12-01T04:55:01.508Z"
+    },
+    "3. Checkpoint - Ensure all tests pass": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:18.948Z",
+      "lastUtc": "2026-12-01T04:56:10.888Z"
+    },
+    "4.1 Implement CSV decoding, RFC 4180 parser and file-level guards": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:19.034Z",
+      "lastUtc": "2026-12-01T05:01:17.526Z"
+    },
+    "4.2 Implement Format_Profile amount and date parsing": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:19.123Z",
+      "lastUtc": "2026-12-01T05:07:05.131Z"
+    },
+    "4.3 Implement Import_Profiles and Column_Mapping proposal": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:19.278Z",
+      "lastUtc": "2026-12-01T05:13:09.132Z"
+    },
+    "4.4 Implement row normalization, sign conventions and Row_Errors": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:19.368Z",
+      "lastUtc": "2026-12-01T12:39:01.733Z"
+    },
+    "4.5 Implement `importCsv` orchestration": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:19.442Z",
+      "lastUtc": "2026-12-01T12:46:21.513Z"
+    },
+    "4.10 Write importer boundary unit tests": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:19.518Z",
+      "lastUtc": "2026-12-01T12:54:44.866Z"
+    },
+    "4.11 Implement safe CSV export": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:19.618Z",
+      "lastUtc": "2026-12-01T12:54:45.319Z"
+    },
+    "5.1 Implement Rule_Config defaults and input guards": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:19.726Z",
+      "lastUtc": "2026-12-01T05:01:16.954Z"
+    },
+    "5.2 Implement candidate indexes": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:19.858Z",
+      "lastUtc": "2026-12-01T05:07:05.342Z"
+    },
+    "5.3 Implement pre-pass anomaly detection": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:20.010Z",
+      "lastUtc": "2026-12-01T05:13:09.830Z"
+    },
+    "5.4 Implement rules R1–R4 with reciprocity, ambiguity and candidate cap": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:20.183Z",
+      "lastUtc": "2026-12-01T12:39:02.167Z"
+    },
+    "5.5 Implement classification, Movement_Status, summary totals and `reconcile`": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:20.342Z",
+      "lastUtc": "2026-12-01T12:46:21.686Z"
+    },
+    "5.6 Create shared engine generators": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:20.458Z",
+      "lastUtc": "2026-12-01T12:54:46.293Z"
+    },
+    "5.7 Write property test for no reuse": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:20.562Z",
+      "lastUtc": "2026-12-01T12:59:59.694Z"
+    },
+    "5.8 Write property test for no auto-approval of ambiguity": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:20.677Z",
+      "lastUtc": "2026-12-01T13:00:00.026Z"
+    },
+    "5.9 Write property test for safe auto-reconciliation": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:20.759Z",
+      "lastUtc": "2026-12-01T13:00:00.216Z"
+    },
+    "5.10 Write property test for determinism": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:20.841Z",
+      "lastUtc": "2026-12-01T13:00:00.439Z"
+    },
+    "5.14 Write property test for totals consistency": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:20.917Z",
+      "lastUtc": "2026-12-01T13:00:00.599Z"
+    },
+    "5.16 Write property test for ambiguity non-bypass": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:20.993Z",
+      "lastUtc": "2026-12-01T13:06:02.677Z"
+    },
+    "5.19 Write `reconciliation-core` README": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:21.074Z",
+      "lastUtc": "2026-12-01T12:54:47.098Z"
+    },
+    "6.1 Implement pure Match_Status transition module": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:21.169Z",
+      "lastUtc": "2026-12-01T13:06:02.572Z"
+    },
+    "6.2 Write property test for state invariant under decision sequences": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:21.247Z",
+      "lastUtc": "2026-12-01T13:19:14.201Z"
+    },
+    "7.1 Implement the seeded Demo_Generator": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:21.338Z",
+      "lastUtc": "2026-12-01T13:19:14.669Z"
+    },
+    "7.2 Write demo manifest conformance tests": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:21.419Z",
+      "lastUtc": "2026-12-01T13:30:36.001Z"
+    },
+    "7.3 Write property test for exact value preservation": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:21.496Z",
+      "lastUtc": "2026-12-01T13:36:47.837Z"
+    },
+    "7.4 Implement the portability test": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:21.578Z",
+      "lastUtc": "2026-12-01T13:30:36.165Z"
+    },
+    "7.5 Implement the Benchmark_Runner": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:21.689Z",
+      "lastUtc": "2026-12-01T13:30:37.191Z"
+    },
+    "8. Checkpoint - Ensure all tests pass": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:21.797Z",
+      "lastUtc": "2026-12-01T13:40:56.343Z"
+    },
+    "9.1 Define Ports and deterministic test implementations": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:21.877Z",
+      "lastUtc": "2026-12-01T13:49:02.125Z"
+    },
+    "9.2 Implement the In_Memory_Adapter": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:21.956Z",
+      "lastUtc": "2026-12-01T14:00:39.163Z"
+    },
+    "9.3 Write the shared adapter contract test suite": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:22.037Z",
+      "lastUtc": "2026-12-01T14:07:44.520Z"
+    },
+    "9.4 Implement session use cases": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:22.118Z",
+      "lastUtc": "2026-12-01T14:00:39.717Z"
+    },
+    "9.5 Implement `importMovements` use case": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:22.192Z",
+      "lastUtc": "2026-12-01T14:07:44.677Z"
+    },
+    "9.6 Implement run creation and query use cases": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:22.290Z",
+      "lastUtc": "2026-12-01T14:56:15.490Z"
+    },
+    "9.7 Implement approve, reject and reverse use cases": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:22.379Z",
+      "lastUtc": "2026-12-01T15:04:58.573Z"
+    },
+    "9.8 Implement `exportRun` use case": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:22.472Z",
+      "lastUtc": "2026-12-01T15:13:10.505Z"
+    },
+    "9.9 Write property test for concurrency single-winner": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:22.569Z",
+      "lastUtc": "2026-12-01T15:21:55.981Z"
+    },
+    "10. Checkpoint - Ensure all tests pass": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:22.656Z",
+      "lastUtc": "2026-12-01T15:24:11.169Z"
+    },
+    "11.1 Implement deterministic explanations": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:22.736Z",
+      "lastUtc": "2026-12-01T15:33:44.678Z"
+    },
+    "11.3 Implement LLM_Provider port, prompt builder and Mock_LLM_Provider": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:22.809Z",
+      "lastUtc": "2026-12-01T15:46:38.897Z"
+    },
+    "11.4 Implement the relational Explanation validator": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:22.891Z",
+      "lastUtc": "2026-12-01T16:05:41.571Z"
+    },
+    "11.5 Implement the AI_Explainer": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:22.968Z",
+      "lastUtc": "2026-12-01T16:20:26.452Z"
+    },
+    "11.9 Wire the explanation use case into the Application_Layer": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:23.042Z",
+      "lastUtc": "2026-12-01T16:29:57.301Z"
+    },
+    "11.10 Write the session isolation integration test": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:23.125Z",
+      "lastUtc": "2026-12-01T16:37:45.192Z"
+    },
+    "12.1 Scaffold the Next.js 16 app and design system": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:23.198Z",
+      "lastUtc": "2026-12-01T20:11:08.411Z"
+    },
+    "12.2 Implement the OpenAI_Compatible_Adapter": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:23.268Z",
+      "lastUtc": "2026-12-01T20:19:17.255Z"
+    },
+    "12.3 Implement the composition root and AI_Mode selection": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:23.347Z",
+      "lastUtc": "2026-12-01T20:28:51.386Z"
+    },
+    "12.4 Write OpenAI_Compatible_Adapter tests against a local stub": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:23.423Z",
+      "lastUtc": "2026-12-01T20:28:51.595Z"
+    },
+    "12.5 Implement request boundary: proxy, headers, limits and errors": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:23.499Z",
+      "lastUtc": "2026-12-01T20:44:23.314Z"
+    },
+    "12.6 Implement HTTP API route handlers": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:23.590Z",
+      "lastUtc": "2026-12-01T22:36:27.197Z"
+    },
+    "12.7 Generate OpenAPI 3.1 and write the conformance test": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:23.724Z",
+      "lastUtc": "2026-12-01T23:52:02.042Z"
+    },
+    "12.8 Build landing, instant demo, import and configuration screens": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:23.807Z",
+      "lastUtc": "2026-12-01T23:52:03.617Z"
+    },
+    "12.9 Build dashboard, reconciled, pending and anomaly screens": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:23.884Z",
+      "lastUtc": "2026-12-02T00:16:30.673Z"
+    },
+    "12.10 Build match detail, manual review, export and data deletion": {
+      "events": 3,
+      "firstUtc": "2026-12-01T01:34:23.959Z",
+      "lastUtc": "2026-12-02T00:34:42.840Z"
+    },
+    "12.11 Write the Playwright main-flow E2E test": {
+      "events": 4,
+      "firstUtc": "2026-12-01T01:34:24.053Z",
+      "lastUtc": "2026-12-02T01:44:27.169Z"
+    },
+    "12.12 Write XSS and security header E2E tests": {
+      "events": 1,
+      "firstUtc": "2026-12-01T01:34:24.151Z",
+      "lastUtc": "2026-12-01T01:34:24.151Z"
+    },
+    "13. Checkpoint - Ensure all tests pass": {
+      "events": 1,
+      "firstUtc": "2026-12-01T01:34:24.227Z",
+      "lastUtc": "2026-12-01T01:34:24.227Z"
+    },
+    "14.1 Implement runnable examples": {
+      "events": 1,
+      "firstUtc": "2026-12-01T01:34:24.320Z",
+      "lastUtc": "2026-12-01T01:34:24.320Z"
+    },
+    "14.2 Implement secrets scan, license check and inventory": {
+      "events": 1,
+      "firstUtc": "2026-12-01T01:34:24.422Z",
+      "lastUtc": "2026-12-01T01:34:24.422Z"
+    },
+    "14.3 Implement the `npm run verify` orchestrator": {
+      "events": 1,
+      "firstUtc": "2026-12-01T01:34:24.522Z",
+      "lastUtc": "2026-12-01T01:34:24.522Z"
+    },
+    "14.4 Add Docker Compose deployment for the Web_App": {
+      "events": 1,
+      "firstUtc": "2026-12-01T01:34:24.628Z",
+      "lastUtc": "2026-12-01T01:34:24.628Z"
+    },
+    "14.5 Write README and integration documentation": {
+      "events": 1,
+      "firstUtc": "2026-12-01T01:34:24.737Z",
+      "lastUtc": "2026-12-01T01:34:24.737Z"
+    },
+    "14.6 Write hackathon and benchmark documentation": {
+      "events": 1,
+      "firstUtc": "2026-12-01T01:34:24.844Z",
+      "lastUtc": "2026-12-01T01:34:24.844Z"
+    },
+    "14.7 Create Kiro hooks without loops": {
+      "events": 1,
+      "firstUtc": "2026-12-01T01:34:24.944Z",
+      "lastUtc": "2026-12-01T01:34:24.944Z"
+    },
+    "15. Final checkpoint - Ensure all tests pass": {
+      "events": 1,
+      "firstUtc": "2026-12-01T01:34:25.028Z",
+      "lastUtc": "2026-12-01T01:34:25.028Z"
+    },
+    "1. Project foundation": {
+      "events": 1,
+      "firstUtc": "2026-12-01T03:48:01.004Z",
+      "lastUtc": "2026-12-01T03:48:01.004Z"
+    },
+    "2. financial-contracts: money and versioned contracts": {
+      "events": 1,
+      "firstUtc": "2026-12-01T04:55:01.600Z",
+      "lastUtc": "2026-12-01T04:55:01.600Z"
+    },
+    "4. reconciliation-importers: CSV import and safe export": {
+      "events": 1,
+      "firstUtc": "2026-12-01T12:54:45.436Z",
+      "lastUtc": "2026-12-01T12:54:45.436Z"
+    },
+    "5. reconciliation-core: deterministic engine (FB-02)": {
+      "events": 1,
+      "firstUtc": "2026-12-01T13:06:02.768Z",
+      "lastUtc": "2026-12-01T13:06:02.768Z"
+    },
+    "6. Match state machine and reversal": {
+      "events": 1,
+      "firstUtc": "2026-12-01T13:19:14.296Z",
+      "lastUtc": "2026-12-01T13:19:14.296Z"
+    },
+    "7. Synthetic data, cross-package exactness, portability and benchmark": {
+      "events": 1,
+      "firstUtc": "2026-12-01T13:36:47.930Z",
+      "lastUtc": "2026-12-01T13:36:47.930Z"
+    },
+    "9. reconciliation-application use cases and in-memory persistence": {
+      "events": 1,
+      "firstUtc": "2026-12-01T15:21:56.096Z",
+      "lastUtc": "2026-12-01T15:21:56.096Z"
+    },
+    "11. anomaly-analysis: explanations, AI guardrails and wiring": {
+      "events": 1,
+      "firstUtc": "2026-12-01T16:37:45.320Z",
+      "lastUtc": "2026-12-01T16:37:45.320Z"
+    }
+  }
+}

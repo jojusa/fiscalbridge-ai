@@ -1,0 +1,4 @@
+33 requests, same spoofed X-Forwarded-For and X-Real-IP, default FISCALBRIDGE_TRUSTED_PROXY_HOPS=0:
+201 201 201 201 201 201 201 201 201 201 201 201 201 201 201 201 201 201 201 201 201 201 201 201 201 201 201 201 201 201 429 429 429
+created=30 limited=3
+hsts header from app: (none, the proxy adds it)

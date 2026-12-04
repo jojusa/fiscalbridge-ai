@@ -1,0 +1,156 @@
+
+ RUN  v5.1.2 <repo>
+
+ ÔØ» |unit| apps/web/src/server/session-policy.test.ts (0 test)
+ ÔØ» |unit| apps/web/src/server/http/client-address.test.ts (0 test)
+ ÔØ» |unit| apps/web/src/server/http/handler.test.ts (34 tests | 5 failed) 368ms
+   ÔØ» withApi session exhaustion mitigation (FB-CERT-01) (7)
+     ├ù expires a session after the 30-minute default Session_TTL 10ms
+     ├ù honours FISCALBRIDGE_SESSION_TTL_MINUTES 2ms
+     ├ù at capacity, reclaims the least recently active session idle past the protection window 1ms
+     ├ù with a trusted proxy, limits each client to 5 new sessions per 10 minutes; a left-side spoofed entry is the same client 3ms
+     ├ù with a trusted proxy, requests without a usable client address share one bucket 3ms
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ» Failed Suites 2 ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»
+
+ FAIL  |unit| apps/web/src/server/session-policy.test.ts [ apps/web/src/server/session-policy.test.ts ]
+Error: Cannot find module './session-policy' imported from <repo>/apps/web/src/server/session-policy.test.ts
+ ÔØ» apps/web/src/server/session-policy.test.ts:2:1
+      1| import { describe, expect, it } from "vitest";
+      2| import {
+       | ^
+      3|   DEFAULT_SESSION_ACTIVE_GRACE_MINUTES,
+      4|   DEFAULT_SESSION_TTL_MINUTES,
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[1/7]ÔÄ»
+
+ FAIL  |unit| apps/web/src/server/http/client-address.test.ts [ apps/web/src/server/http/client-address.test.ts ]
+Error: Cannot find module './client-address' imported from <repo>/apps/web/src/server/http/client-address.test.ts
+ ÔØ» apps/web/src/server/http/client-address.test.ts:3:1
+      1| import { sha256Hex } from "@fiscalbridge/financial-contracts";
+      2| import { describe, expect, it } from "vitest";
+      3| import { MAX_FORWARDED_FOR_LENGTH, UNIDENTIFIED_CLIENT_KEY, clientRateÔÇª
+       | ^
+      4|
+      5| function headers(values: Record<string, string>): Headers {
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[2/7]ÔÄ»
+
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ» Failed Tests 5 ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»
+
+ FAIL  |unit| apps/web/src/server/http/handler.test.ts > withApi session exhaustion mitigation (FB-CERT-01) > expires a session after the 30-minute default Session_TTL
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ÔØ» apps/web/src/server/http/handler.test.ts:149:32
+    147|     built.clock.advance({ minutes: 30 });
+    148|     const expired = await echo()(new Request("http://localhost/api/x",ÔÇª
+    149|     expect(seen[1]?.anonymous).toBe(true);
+       |                                ^
+    150|     expect(setCookies(expired.headers)[0]).toContain("Max-Age=0");
+    151|     expect(built.container.persistence.usage().activeSessions).toBe(0);
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[3/7]ÔÄ»
+
+ FAIL  |unit| apps/web/src/server/http/handler.test.ts > withApi session exhaustion mitigation (FB-CERT-01) > honours FISCALBRIDGE_SESSION_TTL_MINUTES
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ÔØ» apps/web/src/server/http/handler.test.ts:159:32
+    157|     built.clock.advance({ minutes: 5 });
+    158|     await echo()(new Request("http://localhost/api/x", { headers: { coÔÇª
+    159|     expect(seen[0]?.anonymous).toBe(true);
+       |                                ^
+    160|   });
+    161|
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[4/7]ÔÄ»
+
+ FAIL  |unit| apps/web/src/server/http/handler.test.ts > withApi session exhaustion mitigation (FB-CERT-01) > at capacity, reclaims the least recently active session idle past the protection window
+AssertionError: expected 503 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 503
+
+ ÔØ» apps/web/src/server/http/handler.test.ts:169:29
+    167|     built.clock.advance({ minutes: 10 }); // idle: 11 min, other: 10 mÔÇª
+    168|     const response = await echo(undefined, "create")(post(), NO_PARAMSÔÇª
+    169|     expect(response.status).toBe(200);
+       |                             ^
+    170|     expect(seen[0]?.anonymous).toBe(false);
+    171|     expect(await built.container.persistence.sessions.get(idle)).toBeUÔÇª
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[5/7]ÔÄ»
+
+ FAIL  |unit| apps/web/src/server/http/handler.test.ts > withApi session exhaustion mitigation (FB-CERT-01) > with a trusted proxy, limits each client to 5 new sessions per 10 minutes; a left-side spoofed entry is the same client
+AssertionError: expected [ 200, 200, 200, 200, 200, 200 ] to deeply equal [ 200, 200, 200, 200, 200, 429 ]
+
+- Expected
++ Received
+
+@@ -2,7 +2,7 @@
+    200,
+    200,
+    200,
+    200,
+    200,
+-   429,
++   200,
+  ]
+
+ ÔØ» apps/web/src/server/http/handler.test.ts:208:22
+    206|       statuses.push((await handler(post({ "x-forwarded-for": `198.51.1ÔÇª
+    207|     }
+    208|     expect(statuses).toEqual([200, 200, 200, 200, 200, 429]);
+       |                      ^
+    209|     expect((await handler(post({ "x-forwarded-for": "203.0.113.8" }), ÔÇª
+    210|     expect(built.container.persistence.usage().activeSessions).toBe(6);
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[6/7]ÔÄ»
+
+ FAIL  |unit| apps/web/src/server/http/handler.test.ts > withApi session exhaustion mitigation (FB-CERT-01) > with a trusted proxy, requests without a usable client address share one bucket
+AssertionError: expected [ 200, 200, 200, 200, 200, 200 ] to deeply equal [ 200, 200, 200, 200, 200, 429 ]
+
+- Expected
++ Received
+
+@@ -2,7 +2,7 @@
+    200,
+    200,
+    200,
+    200,
+    200,
+-   429,
++   200,
+  ]
+
+ ÔØ» apps/web/src/server/http/handler.test.ts:222:22
+    220|       statuses.push((await handler(post(value === undefined ? {} : { "ÔÇª
+    221|     }
+    222|     expect(statuses).toEqual([200, 200, 200, 200, 200, 429]);
+       |                      ^
+    223|   });
+    224| });
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[7/7]ÔÄ»
+
+
+ Test Files  3 failed (3)
+      Tests  5 failed | 29 passed (34)
+   Start at  21:28:11
+   Duration  2.47s (transform 35%, import 33%, tests 29%, worker 3%)
+

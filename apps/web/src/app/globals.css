@@ -1,0 +1,124 @@
+/*
+ * FiscalBridge AI global styles: Tailwind CSS v4 plus the "Ledger Dusk" design tokens.
+ * Token values mirror src/design/tokens.ts (kept in sync by src/design/tokens.test.ts)
+ * and are documented in DESIGN_TOKENS.md.
+ */
+@import "tailwindcss";
+
+@theme {
+  /* Typography: self-hosted @fontsource families (imported in src/app/layout.tsx) */
+  --font-display: "Space Grotesk Variable", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Spacing: every spacing utility is a multiple of 4 px */
+  --spacing: 0.25rem;
+
+  /* Radius */
+  --radius-fb-sm: 0.25rem;
+  --radius-fb-md: 0.5rem;
+  --radius-fb-lg: 0.75rem;
+
+  /* Brand hues */
+  --color-fb-ink: #1E2A4A;
+  --color-fb-bridge: #0FB5A6;
+  --color-fb-amber: #E8A317;
+  --color-fb-crimson: #D14343;
+  --color-fb-verdant: #2E9E6B;
+
+  /* Neutral slate scale */
+  --color-fb-slate-50: #F6F7FB;
+  --color-fb-slate-100: #ECEEF3;
+  --color-fb-slate-200: #D5D9E5;
+  --color-fb-slate-300: #C3C8D6;
+  --color-fb-slate-500: #8C93A8;
+  --color-fb-slate-700: #4A5573;
+  --color-fb-slate-900: #1E2A4A;
+
+  /* Semantic roles */
+  --color-fb-bg: #F6F7FB;
+  --color-fb-surface: #FFFFFF;
+  --color-fb-text: #1E2A4A;
+  --color-fb-muted: #4A5573;
+  --color-fb-border: #D5D9E5;
+  --color-fb-border-strong: #8C93A8;
+  --color-fb-accent: #0FB5A6;
+  --color-fb-accent-strong: #0B6B63;
+  --color-fb-success: #1D6B48;
+  --color-fb-warning: #8A5A00;
+  --color-fb-danger: #B42F2F;
+  --color-fb-info: #1F5AA6;
+  --color-fb-on-ink: #FFFFFF;
+  --color-fb-on-ink-muted: #C3C8D6;
+  --color-fb-focus: #0B6B63;
+  --color-fb-focus-on-ink: #5EE0D3;
+
+  /* Badge tones (status and anomaly badges) */
+  --color-tone-verdant-bg: #E3F4EC;
+  --color-tone-verdant-fg: #1D6B48;
+  --color-tone-verdant-border: #9ED3B9;
+  --color-tone-teal-bg: #DDF4F1;
+  --color-tone-teal-fg: #0B6B63;
+  --color-tone-teal-border: #8ED8CF;
+  --color-tone-amber-bg: #FDF1D8;
+  --color-tone-amber-fg: #8A5A00;
+  --color-tone-amber-border: #F0C66B;
+  --color-tone-crimson-bg: #FBE4E4;
+  --color-tone-crimson-fg: #A12D2D;
+  --color-tone-crimson-border: #EFA3A3;
+  --color-tone-slate-bg: #ECEEF3;
+  --color-tone-slate-fg: #4A5573;
+  --color-tone-slate-border: #C3C8D6;
+  --color-tone-violet-bg: #EEE8FB;
+  --color-tone-violet-fg: #5B3BA8;
+  --color-tone-violet-border: #C6B5EE;
+  --color-tone-orange-bg: #FDE9DC;
+  --color-tone-orange-fg: #9A4310;
+  --color-tone-orange-border: #F2B48D;
+  --color-tone-blue-bg: #E2EDFB;
+  --color-tone-blue-fg: #1F5AA6;
+  --color-tone-blue-border: #A6C5EE;
+  --color-tone-indigo-bg: #E4E7F2;
+  --color-tone-indigo-fg: #1E2A4A;
+  --color-tone-indigo-border: #B4BBD3;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-fb-bg);
+    color: var(--color-fb-text);
+    font-family: var(--font-body);
+  }
+
+  /* Visible keyboard focus on every interactive element (Requirement 11.11). */
+  :focus-visible {
+    outline: 3px solid var(--color-fb-focus);
+    outline-offset: 2px;
+  }
+
+  .fb-on-ink :focus-visible {
+    outline-color: var(--color-fb-focus-on-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Amounts: monospace with tabular figures so columns of numbers align. */
+@utility fb-amount {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

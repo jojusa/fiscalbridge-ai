@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Core focused tests",
+      "trigger": "PostFileSave",
+      "description": "After saving a source file of financial-contracts or reconciliation-core, run the unit and property tests of that package only. Runs checks and writes no file, so it cannot retrigger itself.",
+      "matcher": "packages[\\\\/](financial-contracts|reconciliation-core)[\\\\/]src[\\\\/].*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "node scripts/hooks/core-focused-tests.mjs",
+        "timeout": 180
+      }
+    }
+  ]
+}

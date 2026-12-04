@@ -1,0 +1,165 @@
+
+ RUN  v5.1.2 <repo>
+
+ ÔØ» |unit| packages/reconciliation-persistence/src/in-memory/adapter.test.ts (31 tests | 8 failed) 108ms
+   ÔØ» limits (2)
+     ├ù defaults to 100 sessions, 500,000 movements, 256 MiB and 1,000 retained deletion records 12ms
+     ├ù rejects invalid limits at startup 1ms
+   ÔØ» retained deletion records (bounded retention) (7)
+     ├ù keeps only the newest N deletion records and frees the bytes of the older ones 2ms
+     ├ù stays bounded when deletions of unknown session IDs are repeated (adversarial churn) 28ms
+     ├ù deleting the same session ID again replaces its record instead of adding one 1ms
+     ├ù never evicts the Audit_Log of an active session, however many other sessions are erased 2ms
+     ├ù does not let deletion records starve a live session of the byte budget 3ms
+     ├ù re-creating an erased session ID takes its record back into the live Audit_Log, not the retention count 1ms
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ» Failed Tests 8 ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»
+
+ FAIL  |unit| packages/reconciliation-persistence/src/in-memory/adapter.test.ts > limits > defaults to 100 sessions, 500,000 movements, 256 MiB and 1,000 retained deletion records
+AssertionError: expected { maxActiveSessions: 100, ÔÇª(2) } to deeply equal { maxActiveSessions: 100, ÔÇª(3) }
+
+- Expected
++ Received
+
+  {
+    "maxActiveSessions": 100,
+-   "maxRetainedDeletionRecords": 1000,
+    "maxStoredBytes": 268435456,
+    "maxStoredMovements": 500000,
+  }
+
+ ÔØ» packages/reconciliation-persistence/src/in-memory/adapter.test.ts:89:37
+     87|   it("defaults to 100 sessions, 500,000 movements, 256 MiB and 1,000 rÔÇª
+     88|     expect(createInMemoryAdapter().limits).toEqual(DEFAULT_CAPACITY_LIÔÇª
+     89|     expect(DEFAULT_CAPACITY_LIMITS).toEqual({
+       |                                     ^
+     90|       maxActiveSessions: 100,
+     91|       maxStoredMovements: 500_000,
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[1/8]ÔÄ»
+
+ FAIL  |unit| packages/reconciliation-persistence/src/in-memory/adapter.test.ts > limits > rejects invalid limits at startup
+AssertionError: expected function to throw an error, but it didn't
+ ÔØ» packages/reconciliation-persistence/src/in-memory/adapter.test.ts:101:88
+     99|     expect(() => createInMemoryAdapter({ limits: { maxStoredBytes: 1.5ÔÇª
+    100|     // At least the record of the deletion just made must stay readablÔÇª
+    101|     expect(() => createInMemoryAdapter({ limits: { maxRetainedDeletionÔÇª
+       |                                                                                        ^
+    102|     expect(() => createInMemoryAdapter({ limits: { maxRetainedDeletionÔÇª
+    103|   });
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[2/8]ÔÄ»
+
+ FAIL  |unit| packages/reconciliation-persistence/src/in-memory/adapter.test.ts > retained deletion records (bounded retention) > keeps only the newest N deletion records and frees the bytes of the older ones
+AssertionError: expected undefined to be 1 // Object.is equality
+
+- Expected:
+1
+
++ Received:
+undefined
+
+ ÔØ» packages/reconciliation-persistence/src/in-memory/adapter.test.ts:451:55
+    449|       await withSession(adapter, sessionIdOf(n));
+    450|       await adapter.sessions.deleteSessionData(sessionIdOf(n), { auditÔÇª
+    451|       expect(adapter.usage().retainedDeletionRecords).toBe(Math.min(n,ÔÇª
+       |                                                       ^
+    452|     }
+    453|     for (const n of [8, 9, 10]) {
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[3/8]ÔÄ»
+
+ FAIL  |unit| packages/reconciliation-persistence/src/in-memory/adapter.test.ts > retained deletion records (bounded retention) > stays bounded when deletions of unknown session IDs are repeated (adversarial churn)
+AssertionError: expected undefined to be 50 // Object.is equality
+
+- Expected:
+50
+
++ Received:
+undefined
+
+ ÔØ» packages/reconciliation-persistence/src/in-memory/adapter.test.ts:468:43
+    466|     }
+    467|     const usage = adapter.usage();
+    468|     expect(usage.retainedDeletionRecords).toBe(50);
+       |                                           ^
+    469|     expect(usage.storedBytes).toBeLessThan(50 * 1024);
+    470|     expect(await adapter.audit.list(sessionIdOf(2_000))).toEqual([deleÔÇª
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[4/8]ÔÄ»
+
+ FAIL  |unit| packages/reconciliation-persistence/src/in-memory/adapter.test.ts > retained deletion records (bounded retention) > deleting the same session ID again replaces its record instead of adding one
+AssertionError: expected undefined to be 2 // Object.is equality
+
+- Expected:
+2
+
++ Received:
+undefined
+
+ ÔØ» packages/reconciliation-persistence/src/in-memory/adapter.test.ts:480:53
+    478|     await adapter.sessions.deleteSessionData(sessionIdOf(2), { auditReÔÇª
+    479|     await adapter.sessions.deleteSessionData(sessionIdOf(1), { auditReÔÇª
+    480|     expect(adapter.usage().retainedDeletionRecords).toBe(2);
+       |                                                     ^
+    481|     expect(await adapter.audit.list(sessionIdOf(1))).toEqual([deletionÔÇª
+    482|     // The re-deleted ID is now the newest: two more deletions evict sÔÇª
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[5/8]ÔÄ»
+
+ FAIL  |unit| packages/reconciliation-persistence/src/in-memory/adapter.test.ts > retained deletion records (bounded retention) > never evicts the Audit_Log of an active session, however many other sessions are erased
+AssertionError: expected undefined to be 2 // Object.is equality
+
+- Expected:
+2
+
++ Received:
+undefined
+
+ ÔØ» packages/reconciliation-persistence/src/in-memory/adapter.test.ts:501:53
+    499|     }
+    500|     expect(await adapter.audit.list(S1)).toEqual(before);
+    501|     expect(adapter.usage().retainedDeletionRecords).toBe(2);
+       |                                                     ^
+    502|     expect(adapter.usage().activeSessions).toBe(1);
+    503|   });
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[6/8]ÔÄ»
+
+ FAIL  |unit| packages/reconciliation-persistence/src/in-memory/adapter.test.ts > retained deletion records (bounded retention) > does not let deletion records starve a live session of the byte budget
+AssertionError: expected 60492 to be less than or equal to 1064
+ ÔØ» packages/reconciliation-persistence/src/in-memory/adapter.test.ts:514:41
+    512|       await adapter.sessions.deleteSessionData(sessionIdOf(n), { auditÔÇª
+    513|     }
+    514|     expect(adapter.usage().storedBytes).toBeLessThanOrEqual(oneRecord ÔÇª
+       |                                         ^
+    515|     expect((await adapter.sessions.create(sessionRecord(S2))).ok).toBeÔÇª
+    516|   });
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[7/8]ÔÄ»
+
+ FAIL  |unit| packages/reconciliation-persistence/src/in-memory/adapter.test.ts > retained deletion records (bounded retention) > re-creating an erased session ID takes its record back into the live Audit_Log, not the retention count
+AssertionError: expected undefined to be +0 // Object.is equality
+
+- Expected:
+0
+
++ Received:
+undefined
+
+ ÔØ» packages/reconciliation-persistence/src/in-memory/adapter.test.ts:522:53
+    520|     await adapter.sessions.deleteSessionData(S1, { auditRecord: deletiÔÇª
+    521|     await withSession(adapter, S1);
+    522|     expect(adapter.usage().retainedDeletionRecords).toBe(0);
+       |                                                     ^
+    523|     for (let n = 10; n <= 20; n += 1) {
+    524|       await adapter.sessions.deleteSessionData(sessionIdOf(n), { auditÔÇª
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[8/8]ÔÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 23 passed (31)
+   Start at  13:57:54
+   Duration  608ms (import 49%, tests 32%, transform 17%, worker 2%)
+

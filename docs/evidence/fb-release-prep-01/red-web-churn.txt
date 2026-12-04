@@ -1,0 +1,27 @@
+
+ RUN  v5.1.2 <repo>
+
+ ÔØ» |unit| apps/web/src/server/composition.test.ts (19 tests | 1 failed | 18 skipped) 43ms
+   ÔØ» session sweeper (2)
+     ├ù keeps the deletion records of erased sessions bounded and never touches a live session's Audit_Log 42ms
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ» Failed Tests 1 ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»
+
+ FAIL  |unit| apps/web/src/server/composition.test.ts > session sweeper > keeps the deletion records of erased sessions bounded and never touches a live session's Audit_Log
+TypeError: actual value must be number or bigint, received "undefined"
+ ÔØ» apps/web/src/server/composition.test.ts:432:59
+    430|       clock.advance({ minutes: 11 });
+    431|       await container.sweepOnce();
+    432|       expect(persistence.usage().retainedDeletionRecords).toBeLessThanÔÇª
+       |                                                           ^
+    433|     }
+    434|
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[1/1]ÔÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 skipped (19)
+   Start at  13:58:57
+   Duration  1.46s (transform 78%, import 18%, tests 4%)
+

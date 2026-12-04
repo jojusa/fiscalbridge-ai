@@ -1,0 +1,4 @@
+# Generated demo data must keep its exact bytes (Requirement 12.1): LF line
+# endings on every platform, no conversion on checkout.
+fixtures/demo/* text eol=lf
+apps/web/public/samples/*.csv text eol=lf

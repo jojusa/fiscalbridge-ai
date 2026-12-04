@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "//": "Root cross-package tests (tests/integration, tests/properties). Type-checked by `tsc -b` and used by ESLint's project service; declarations go to node_modules/.cache, never next to the sources. Workspace packages resolve through their `exports` (built dist), like the package test projects.",
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "emitDeclarationOnly": true,
+    "rootDir": ".",
+    "outDir": "../node_modules/.cache/tsc/root-tests",
+    "tsBuildInfoFile": "../node_modules/.cache/tsc/root-tests.tsbuildinfo",
+    "types": ["node"]
+  },
+  "include": ["**/*.ts", "../scripts/demo-generator/demo-data.d.mts"],
+  "references": [
+    { "path": "../packages/financial-contracts" },
+    { "path": "../packages/reconciliation-core" },
+    { "path": "../packages/reconciliation-importers" },
+    { "path": "../packages/anomaly-analysis" },
+    { "path": "../packages/reconciliation-application" },
+    { "path": "../packages/reconciliation-persistence" },
+    { "path": "../tsconfig.tooling.json" }
+  ]
+}

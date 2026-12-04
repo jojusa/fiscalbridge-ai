@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "//": "Next.js app: bundler resolution, JSX for the React automatic runtime, no emit (Next compiles with SWC). `allowImportingTsExtensions` lets the OpenAPI modules (src/server/api/openapi/) import each other with `.ts` extensions, so plain Node.js type stripping can run them for `npm run openapi:gen`. Not part of the root `tsc -b` graph because Next apps are not composite; the root `typecheck` script runs `tsc -p apps/web/tsconfig.json` after `tsc -b` has built the domain packages' dist. Because this file uses `extends`, `next build` never rewrites it.",
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "allowJs": false,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": false,
+    "types": ["node", "next"],
+    "plugins": [{ "name": "next" }]
+  },
+  "include": [
+    "next-env.d.ts",
+    "next.config.ts",
+    "playwright.config.ts",
+    "e2e/**/*.ts",
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "test/**/*.ts",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": ["node_modules", ".next/dev", ".next/standalone"]
+}

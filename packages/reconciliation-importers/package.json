@@ -1,0 +1,23 @@
+{
+  "name": "@fiscalbridge/reconciliation-importers",
+  "version": "0.0.0",
+  "private": true,
+  "description": "CSV import with explicit import profiles, normalization and safe CSV export for FiscalBridge AI.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@fiscalbridge/financial-contracts": "0.0.0"
+  }
+}

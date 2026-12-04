@@ -1,0 +1,12 @@
+one IPv4 client, 6 requests: 201 201 201 201 201 429
+ok   IPv4 client gets 5 sessions, the 6th is 429
+one IPv6 /64 rotating hosts, 6 requests: 201 201 201 201 201 429
+ok   IPv6 /64 gets 5 sessions however the host part changes, the 6th is 429
+spoofed left entries, same rightmost address 203.0.113.50: 429 429
+ok   left-hand entries do not change the key (still 429)
+a different IPv4 client: 201
+ok   a different client still gets a session
+no X-Forwarded-For, 6 requests: 201 201 201 201 201 429
+ok   requests without an address share one bucket of 5
+ok   429 carries Retry-After (120 s)
+failures: 0

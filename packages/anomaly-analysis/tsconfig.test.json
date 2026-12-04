@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "emitDeclarationOnly": true,
+    "rootDir": ".",
+    "outDir": "../../node_modules/.cache/tsc/anomaly-analysis-test",
+    "tsBuildInfoFile": "../../node_modules/.cache/tsc/anomaly-analysis-test.tsbuildinfo",
+    "types": ["node"]
+  },
+  "include": ["src/**/*.test.ts", "test/**/*.ts"],
+  "references": [{ "path": "./tsconfig.json" }, { "path": "../../tsconfig.tooling.json" }]
+}

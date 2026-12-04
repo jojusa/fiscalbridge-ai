@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.test.ts"],
+  "references": [
+    { "path": "../packages/financial-contracts" },
+    { "path": "../packages/reconciliation-core" },
+    { "path": "../packages/reconciliation-importers" },
+    { "path": "../packages/anomaly-analysis" },
+    { "path": "../packages/reconciliation-application" },
+    { "path": "../packages/reconciliation-persistence" }
+  ]
+}

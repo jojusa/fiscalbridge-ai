@@ -1,0 +1,90 @@
+
+> fiscalbridge-ai@0.0.0 test:e2e
+> npm run test:e2e --workspace=apps/web
+
+
+> @fiscalbridge/web@0.0.0 test:e2e
+> playwright test
+
+[WebServer] ▲ Next.js 16.4.6
+[WebServer] - Local:         http://127.0.0.1:3210
+[WebServer] - Network:       http://127.0.0.1:3210
+[WebServer] ✓ Ready in 0ms
+[WebServer] ✓ Running next.config took 17ms
+[WebServer] {"level":"info","timestamp":"2026-12-03T21:27:48.820Z","action":"configure_ai","outcomeCode":"SIMULATED","code":"AI_MODE_SELECTED"}
+
+Running 68 tests using 1 worker
+
+  ok  1 [chromium] › e2e\accessibility.spec.ts:47:7 › axe, mobile viewport › / has no serious or critical violations (1.3s)
+  ok  2 [chromium] › e2e\accessibility.spec.ts:47:7 › axe, mobile viewport › /import/bank has no serious or critical violations (935ms)
+  ok  3 [chromium] › e2e\accessibility.spec.ts:47:7 › axe, mobile viewport › /import/ledger has no serious or critical violations (885ms)
+  ok  4 [chromium] › e2e\accessibility.spec.ts:47:7 › axe, mobile viewport › /configure has no serious or critical violations (1.1s)
+  ok  5 [chromium] › e2e\accessibility.spec.ts:54:7 › axe, mobile viewport › /dashboard without a run (empty state) has no serious or critical violations (757ms)
+  ok  6 [chromium] › e2e\accessibility.spec.ts:54:7 › axe, mobile viewport › /reconciled without a run (empty state) has no serious or critical violations (720ms)
+  ok  7 [chromium] › e2e\accessibility.spec.ts:54:7 › axe, mobile viewport › /pending without a run (empty state) has no serious or critical violations (711ms)
+  ok  8 [chromium] › e2e\accessibility.spec.ts:54:7 › axe, mobile viewport › /anomalies without a run (empty state) has no serious or critical violations (702ms)
+  ok  9 [chromium] › e2e\accessibility.spec.ts:54:7 › axe, mobile viewport › /review without a run (empty state) has no serious or critical violations (678ms)
+  ok 10 [chromium] › e2e\accessibility.spec.ts:54:7 › axe, mobile viewport › /export without a run (empty state) has no serious or critical violations (687ms)
+  ok 11 [chromium] › e2e\accessibility.spec.ts:67:9 › axe, mobile viewport › with the instant demo loaded › /dashboard has no serious or critical violations (2.6s)
+  ok 12 [chromium] › e2e\accessibility.spec.ts:67:9 › axe, mobile viewport › with the instant demo loaded › /reconciled has no serious or critical violations (1.7s)
+  ok 13 [chromium] › e2e\accessibility.spec.ts:67:9 › axe, mobile viewport › with the instant demo loaded › /pending has no serious or critical violations (2.1s)
+  ok 14 [chromium] › e2e\accessibility.spec.ts:67:9 › axe, mobile viewport › with the instant demo loaded › /anomalies has no serious or critical violations (2.0s)
+  ok 15 [chromium] › e2e\accessibility.spec.ts:67:9 › axe, mobile viewport › with the instant demo loaded › /review has no serious or critical violations (1.3s)
+  ok 16 [chromium] › e2e\accessibility.spec.ts:67:9 › axe, mobile viewport › with the instant demo loaded › /export has no serious or critical violations (1.1s)
+  ok 17 [chromium] › e2e\accessibility.spec.ts:73:7 › axe, mobile viewport › with the instant demo loaded › anomaly center filtered by one type (1.3s)
+  ok 18 [chromium] › e2e\accessibility.spec.ts:78:7 › axe, mobile viewport › with the instant demo loaded › match detail (1.4s)
+  ok 19 [chromium] › e2e\accessibility.spec.ts:83:7 › axe, mobile viewport › with the instant demo loaded › match detail with an explanation (2.0s)
+  ok 20 [chromium] › e2e\accessibility.spec.ts:91:7 › axe, mobile viewport › with the instant demo loaded › manual review of a pending match, with side-by-side comparison (1.7s)
+  ok 21 [chromium] › e2e\accessibility.spec.ts:97:7 › axe, mobile viewport › with the instant demo loaded › manual review with a validation message (1.5s)
+  ok 22 [chromium] › e2e\accessibility.spec.ts:104:7 › axe, mobile viewport › with the instant demo loaded › manual review with the reversal confirmation open (1.4s)
+  ok 23 [chromium] › e2e\accessibility.spec.ts:112:7 › axe, mobile viewport › with the instant demo loaded › dashboard with the filter panel and a timeline table open (2.5s)
+  ok 24 [chromium] › e2e\accessibility.spec.ts:119:7 › axe, mobile viewport › with the instant demo loaded › dashboard with an invalid filter in the address (1.7s)
+  ok 25 [chromium] › e2e\accessibility.spec.ts:47:7 › axe, desktop viewport › / has no serious or critical violations (1.1s)
+  ok 26 [chromium] › e2e\accessibility.spec.ts:47:7 › axe, desktop viewport › /import/bank has no serious or critical violations (995ms)
+  ok 27 [chromium] › e2e\accessibility.spec.ts:47:7 › axe, desktop viewport › /import/ledger has no serious or critical violations (754ms)
+  ok 28 [chromium] › e2e\accessibility.spec.ts:47:7 › axe, desktop viewport › /configure has no serious or critical violations (954ms)
+  ok 29 [chromium] › e2e\accessibility.spec.ts:54:7 › axe, desktop viewport › /dashboard without a run (empty state) has no serious or critical violations (764ms)
+  ok 30 [chromium] › e2e\accessibility.spec.ts:54:7 › axe, desktop viewport › /reconciled without a run (empty state) has no serious or critical violations (615ms)
+  ok 31 [chromium] › e2e\accessibility.spec.ts:54:7 › axe, desktop viewport › /pending without a run (empty state) has no serious or critical violations (501ms)
+  ok 32 [chromium] › e2e\accessibility.spec.ts:54:7 › axe, desktop viewport › /anomalies without a run (empty state) has no serious or critical violations (472ms)
+  ok 33 [chromium] › e2e\accessibility.spec.ts:54:7 › axe, desktop viewport › /review without a run (empty state) has no serious or critical violations (432ms)
+  ok 34 [chromium] › e2e\accessibility.spec.ts:54:7 › axe, desktop viewport › /export without a run (empty state) has no serious or critical violations (476ms)
+  ok 35 [chromium] › e2e\accessibility.spec.ts:67:9 › axe, desktop viewport › with the instant demo loaded › /dashboard has no serious or critical violations (2.0s)
+  ok 36 [chromium] › e2e\accessibility.spec.ts:67:9 › axe, desktop viewport › with the instant demo loaded › /reconciled has no serious or critical violations (2.2s)
+  ok 37 [chromium] › e2e\accessibility.spec.ts:67:9 › axe, desktop viewport › with the instant demo loaded › /pending has no serious or critical violations (2.6s)
+  ok 38 [chromium] › e2e\accessibility.spec.ts:67:9 › axe, desktop viewport › with the instant demo loaded › /anomalies has no serious or critical violations (2.3s)
+  ok 39 [chromium] › e2e\accessibility.spec.ts:67:9 › axe, desktop viewport › with the instant demo loaded › /review has no serious or critical violations (1.3s)
+  ok 40 [chromium] › e2e\accessibility.spec.ts:67:9 › axe, desktop viewport › with the instant demo loaded › /export has no serious or critical violations (1.3s)
+  ok 41 [chromium] › e2e\accessibility.spec.ts:73:7 › axe, desktop viewport › with the instant demo loaded › anomaly center filtered by one type (1.6s)
+  ok 42 [chromium] › e2e\accessibility.spec.ts:78:7 › axe, desktop viewport › with the instant demo loaded › match detail (1.3s)
+  ok 43 [chromium] › e2e\accessibility.spec.ts:83:7 › axe, desktop viewport › with the instant demo loaded › match detail with an explanation (1.4s)
+  ok 44 [chromium] › e2e\accessibility.spec.ts:91:7 › axe, desktop viewport › with the instant demo loaded › manual review of a pending match, with side-by-side comparison (1.5s)
+  ok 45 [chromium] › e2e\accessibility.spec.ts:97:7 › axe, desktop viewport › with the instant demo loaded › manual review with a validation message (1.4s)
+  ok 46 [chromium] › e2e\accessibility.spec.ts:104:7 › axe, desktop viewport › with the instant demo loaded › manual review with the reversal confirmation open (1.2s)
+  ok 47 [chromium] › e2e\accessibility.spec.ts:112:7 › axe, desktop viewport › with the instant demo loaded › dashboard with the filter panel and a timeline table open (3.0s)
+  ok 48 [chromium] › e2e\accessibility.spec.ts:119:7 › axe, desktop viewport › with the instant demo loaded › dashboard with an invalid filter in the address (1.6s)
+  ok 49 [chromium] › e2e\layout-keyboard.spec.ts:88:5 › mobile viewport (375 px) › no screen scrolls horizontally (4.6s)
+  ok 50 [chromium] › e2e\layout-keyboard.spec.ts:105:5 › mobile viewport (375 px) › the empty states do not scroll horizontally (1.4s)
+  ok 51 [chromium] › e2e\layout-keyboard.spec.ts:113:5 › mobile viewport (375 px) › expanded panels do not scroll the page horizontally (1.7s)
+  ok 52 [chromium] › e2e\layout-keyboard.spec.ts:88:5 › desktop viewport (1440 px) › no screen scrolls horizontally (5.0s)
+  ok 53 [chromium] › e2e\layout-keyboard.spec.ts:105:5 › desktop viewport (1440 px) › the empty states do not scroll horizontally (1.5s)
+  ok 54 [chromium] › e2e\layout-keyboard.spec.ts:113:5 › desktop viewport (1440 px) › expanded panels do not scroll the page horizontally (1.4s)
+  ok 55 [chromium] › e2e\layout-keyboard.spec.ts:126:3 › keyboard › the skip link is the first stop, becomes visible and moves focus into the main content (816ms)
+  ok 56 [chromium] › e2e\layout-keyboard.spec.ts:148:5 › keyboard › /: every control is reachable with Tab and shows a focus outline (1.1s)
+  ok 57 [chromium] › e2e\layout-keyboard.spec.ts:148:5 › keyboard › /dashboard: every control is reachable with Tab and shows a focus outline (10.0s)
+  ok 58 [chromium] › e2e\layout-keyboard.spec.ts:148:5 › keyboard › /anomalies: every control is reachable with Tab and shows a focus outline (8.0s)
+  ok 59 [chromium] › e2e\layout-keyboard.spec.ts:148:5 › keyboard › /review: every control is reachable with Tab and shows a focus outline (1.8s)
+  ok 60 [chromium] › e2e\layout-keyboard.spec.ts:148:5 › keyboard › /configure: every control is reachable with Tab and shows a focus outline (1.4s)
+  ok 61 [chromium] › e2e\layout-keyboard.spec.ts:160:3 › keyboard › the reversal confirmation takes focus and its buttons are reached with Tab, with a visible outline (963ms)
+  ok 62 [chromium] › e2e\layout-keyboard.spec.ts:187:3 › tables (FB-UX-01) › rows show a short identifier and the copy button puts the full one on the clipboard (1.2s)
+  ok 63 [chromium] › e2e\layout-keyboard.spec.ts:204:3 › tables (FB-UX-01) › a row keeps to one line of text per cell on a wide screen (1.2s)
+  ok 64 [chromium] › e2e\layout-keyboard.spec.ts:213:3 › tables (FB-UX-01) › the search filter and the pagination keep working (2.2s)
+Instant demo: dashboard figures visible 340 ms after the click (limit 5000 ms).
+  ok 65 [chromium] › e2e\main-flow.spec.ts:85:1 › landing → instant demo → anomalies → simulated explanation → approve, reject, reverse → export (3.8s)
+[WebServer] {"level":"warn","timestamp":"2026-12-03T21:29:45.385Z","action":"api_request","code":"CROSS_SITE_REQUEST_REJECTED"}
+  ok 66 [chromium] › e2e\security.spec.ts:49:1 › security headers on pages, API responses, static assets, 404s and errors (2.0s)
+[WebServer] {"level":"warn","timestamp":"2026-12-03T21:29:47.410Z","action":"api_request","code":"CROSS_SITE_REQUEST_REJECTED"}
+  ok 67 [chromium] › e2e\security.spec.ts:80:1 › anonymous visits create no session; the demo sets an HttpOnly, SameSite=Lax, Secure cookie; cross-site writes are rejected (2.8s)
+  ok 68 [chromium] › e2e\security.spec.ts:213:1 › XSS payloads in CSV fields render as text and never execute (4.9s)
+
+  68 passed (2.1m)

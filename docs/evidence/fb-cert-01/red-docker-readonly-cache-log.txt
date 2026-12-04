@@ -1,0 +1,15 @@
+Listening on all interfaces (0.0.0.0) because FISCALBRIDGE_BIND_HOST is set.
+Ôû▓ Next.js 16.4.6
+Ô¿» unhandledRejection: Error: ENOENT: no such file or directory, mkdir '/app/apps/web/.next/cache'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'mkdir',
+  path: '/app/apps/web/.next/cache'
+}
+- Local:         http://localhost:3000
+- Network:       http://0.0.0.0:3000
+Ô£ô Ready in 0ms
+Ô£ô Running next.config took 1.5ms
+{"level":"info","timestamp":"2026-12-03T05:14:32.362Z","action":"configure_ai","outcomeCode":"DETERMINISTIC","code":"AI_MODE_SELECTED"}
+{"level":"warn","timestamp":"2026-12-03T05:15:02.228Z","action":"api_request","code":"CROSS_SITE_REQUEST_REJECTED"}

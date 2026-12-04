@@ -1,0 +1,12 @@
+{
+  "name": "fiscalbridge-portability-consumer",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Standalone consumer of the packed financial-contracts and reconciliation-core tarballs (Requirement 2.2). run.mjs copies this template to an isolated directory and adds the tarball dependencies.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {}
+}

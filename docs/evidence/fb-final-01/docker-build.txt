@@ -1,0 +1,167 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 4.33kB 0.0s done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 1.3s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#4 DONE 0.6s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 940B done
+#5 DONE 0.0s
+
+#6 [build  1/17] FROM docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#6 resolve docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 337.57kB 0.0s done
+#7 DONE 0.1s
+
+#8 [build  2/17] WORKDIR /repo
+#8 CACHED
+
+#9 [build  3/17] COPY package.json package-lock.json ./
+#9 DONE 0.1s
+
+#10 [build  4/17] COPY packages/financial-contracts/package.json packages/financial-contracts/package.json
+#10 DONE 0.1s
+
+#11 [build  5/17] COPY packages/reconciliation-core/package.json packages/reconciliation-core/package.json
+#11 DONE 0.1s
+
+#12 [build  6/17] COPY packages/reconciliation-importers/package.json packages/reconciliation-importers/package.json
+#12 DONE 0.1s
+
+#13 [build  7/17] COPY packages/anomaly-analysis/package.json packages/anomaly-analysis/package.json
+#13 DONE 0.1s
+
+#14 [build  8/17] COPY packages/reconciliation-application/package.json packages/reconciliation-application/package.json
+#14 DONE 0.1s
+
+#15 [build  9/17] COPY packages/reconciliation-persistence/package.json packages/reconciliation-persistence/package.json
+#15 DONE 0.1s
+
+#16 [build 10/17] COPY apps/web/package.json apps/web/package.json
+#16 DONE 0.1s
+
+#17 [build 11/17] COPY examples/package.json examples/package.json
+#17 DONE 0.1s
+
+#18 [build 12/17] RUN npm ci --no-audit --no-fund
+#18 17.43 
+#18 17.43 added 226 packages in 17s
+#18 17.43 npm notice
+#18 17.43 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+#18 17.43 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#18 17.43 npm notice To update run: npm install -g npm@12.2.3
+#18 17.43 npm notice
+#18 DONE 17.9s
+
+#19 [build 13/17] COPY tsconfig.base.json ./
+#19 DONE 0.2s
+
+#20 [build 14/17] COPY packages packages
+#20 DONE 0.1s
+
+#21 [build 15/17] COPY scripts/demo-generator/demo-data.mjs scripts/demo-generator/demo-data.d.mts scripts/demo-generator/
+#21 DONE 0.1s
+
+#22 [build 16/17] COPY apps/web apps/web
+#22 DONE 0.1s
+
+#23 [build 17/17] RUN npx tsc -b       packages/financial-contracts       packages/reconciliation-core       packages/reconciliation-importers       packages/anomaly-analysis       packages/reconciliation-application       packages/reconciliation-persistence  && npm run build --workspace=apps/web  && rm -rf apps/web/.next/standalone/node_modules/sharp apps/web/.next/standalone/node_modules/@img
+#23 3.533 
+#23 3.533 > @fiscalbridge/web@0.0.0 build
+#23 3.533 > node scripts/next.mjs build && node scripts/prepare-standalone.mjs
+#23 3.533 
+#23 3.834 Ôû▓ Next.js 16.4.6 (Turbopack)
+#23 3.873 Ô£ô Running next.config.ts took 38ms
+#23 3.889 - Experiments (use with caution):
+#23 3.889   ┬À proxyClientMaxBodySize: 2162689
+#23 3.889 
+#23 3.913   Creating an optimized production build ...
+#23 7.585 Ô£ô Compiled successfully in 3.7s
+#23 7.589   Running TypeScript ...
+#23 12.85   Finished TypeScript in 5.3s ...
+#23 12.85   Collecting page data using 15 workers ...
+#23 14.09   Generating static pages using 15 workers (0/13) ...
+#23 14.16 {"level":"info","timestamp":"2026-12-03T21:23:24.755Z","action":"configure_ai","outcomeCode":"DETERMINISTIC","code":"AI_MODE_SELECTED"}
+#23 14.17   Generating static pages using 15 workers (3/13) 
+#23 14.18   Generating static pages using 15 workers (6/13) 
+#23 14.22   Generating static pages using 15 workers (9/13) 
+#23 14.23 Ô£ô Generating static pages using 15 workers (13/13) in 143ms
+#23 14.24   Finalizing page optimization ...
+#23 14.51 
+#23 14.51 Route (app)
+#23 14.51 Ôöî ãÆ /
+#23 14.51 Ôö£ ãÆ /_not-found
+#23 14.51 Ôö£ ãÆ /anomalies
+#23 14.51 Ôö£ ãÆ /api/[...path]
+#23 14.51 Ôö£ ãÆ /api/config/defaults
+#23 14.51 Ôö£ ãÆ /api/config/validate
+#23 14.51 Ôö£ ãÆ /api/demo
+#23 14.51 Ôö£ ãÆ /api/imports
+#23 14.51 Ôö£ ãÆ /api/imports/[importId]
+#23 14.51 Ôö£ ãÆ /api/imports/propose
+#23 14.51 Ôö£ ãÆ /api/runs
+#23 14.51 Ôö£ ãÆ /api/runs/[runId]
+#23 14.51 Ôö£ ãÆ /api/runs/[runId]/anomalies
+#23 14.51 Ôö£ ãÆ /api/runs/[runId]/dashboard
+#23 14.51 Ôö£ ãÆ /api/runs/[runId]/decisions
+#23 14.51 Ôö£ ãÆ /api/runs/[runId]/explanations
+#23 14.51 Ôö£ ãÆ /api/runs/[runId]/export
+#23 14.51 Ôö£ ãÆ /api/runs/[runId]/matches
+#23 14.51 Ôö£ ãÆ /api/runs/[runId]/matches/[matchId]
+#23 14.51 Ôö£ ãÆ /api/runs/[runId]/movements
+#23 14.51 Ôö£ ãÆ /api/runs/[runId]/pending
+#23 14.51 Ôö£ ãÆ /api/session/delete
+#23 14.51 Ôö£ ãÆ /configure
+#23 14.51 Ôö£ ãÆ /dashboard
+#23 14.51 Ôö£ ãÆ /export
+#23 14.51 Ôö£ Ôùï /icon.svg
+#23 14.51 Ôö£ ãÆ /import/bank
+#23 14.51 Ôö£ ãÆ /import/ledger
+#23 14.51 Ôö£ ãÆ /matches/[matchId]
+#23 14.51 Ôö£ ãÆ /pending
+#23 14.51 Ôö£ ãÆ /reconciled
+#23 14.51 Ôöö ãÆ /review
+#23 14.51 
+#23 14.51 
+#23 14.51 ãÆ Proxy (Middleware)
+#23 14.51 
+#23 14.51 Ôùï  (Static)   prerendered as static content
+#23 14.51 ãÆ  (Dynamic)  server-rendered on demand
+#23 14.51 
+#23 14.57 Standalone output ready: copied .next/static, public/ and the bundled-package licenses next to server.js.
+#23 DONE 14.6s
+
+#24 [runtime 2/4] WORKDIR /app
+#24 CACHED
+
+#25 [runtime 3/4] COPY --from=build /repo/apps/web/.next/standalone ./
+#25 DONE 0.4s
+
+#26 [runtime 4/4] COPY --from=build /repo/apps/web/scripts/serve-standalone.mjs /repo/apps/web/scripts/bind-host.mjs ./apps/web/
+#26 DONE 0.1s
+
+#27 exporting to image
+#27 exporting layers
+#27 exporting layers 0.8s done
+#27 exporting manifest sha256:18124755d1d8b271438345c68d5b290fc114ec19ce3cdedc2e776228995b5fc9 0.0s done
+#27 exporting config sha256:87a1f5c8ff1e80f6993773d733ff9f48efd319c1ce8215e987e99dd5d0455a38 0.0s done
+#27 exporting attestation manifest sha256:a4086398a3c677a1a2abc14eb554910b6d7f2e10039bb7b078a275555495d8e0 0.0s done
+#27 exporting manifest list sha256:326b421f538f16ae4922eb3165bafa9869bf81e45d7bb91623fe2e4e27bb24e6
+#27 exporting manifest list sha256:326b421f538f16ae4922eb3165bafa9869bf81e45d7bb91623fe2e4e27bb24e6 0.0s done
+#27 naming to docker.io/library/fiscalbridge-web:final-01 done
+#27 unpacking to docker.io/library/fiscalbridge-web:final-01
+#27 unpacking to docker.io/library/fiscalbridge-web:final-01 0.5s done
+#27 DONE 1.5s

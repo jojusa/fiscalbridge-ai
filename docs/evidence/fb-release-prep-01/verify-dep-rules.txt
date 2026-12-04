@@ -1,0 +1,8 @@
+
+> fiscalbridge-ai@0.0.0 dep:check
+> depcruise "{packages,apps,examples,scripts,tests,test-support}/**/*.{ts,tsx,mts,cts,js,mjs,cjs,jsx}" --config .dependency-cruiser.cjs && node scripts/scan-forbidden-apis.mjs
+
+
+✔ no dependency violations found (596 modules, 1900 dependencies cruised)
+
+ok scan-forbidden-apis: no forbidden API usage found (purity: 31 files, money: 58 files, llm-url: 355 files)

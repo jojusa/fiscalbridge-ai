@@ -1,0 +1,22 @@
+application packages: 9
+licenses: {"Apache-2.0":2,"ISC":1,"MIT":6}
+  @next/env@16.4.6 MIT
+  @swc/helpers@0.5.23 Apache-2.0
+  client-only@0.0.1 MIT
+  detect-libc@2.1.2 Apache-2.0
+  next@16.4.6 MIT
+  react-dom@19.3.1 MIT
+  react@19.3.1 MIT
+  semver@7.8.6 ISC
+  styled-jsx@5.1.6 MIT
+image paths scanned: 9057
+native add-ons (*.node) in the image: none
+forbidden components (sharp, @img, libvips, build and test tools): none
+license notices shipped: ibm-plex-mono-OFL-1.1.txt, inter-OFL-1.1.txt, noble-hashes-MIT.txt, space-grotesk-OFL-1.1.txt, zod-MIT.txt
+  ibm-plex-mono-OFL-1.1.txt: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ThinItalic.ttf: Copyri
+  inter-OFL-1.1.txt: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-I
+  noble-hashes-MIT.txt: The MIT License (MIT)
+  space-grotesk-OFL-1.1.txt: Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankars
+  zod-MIT.txt: MIT License
+font files served: 14
+RESULT: PASS

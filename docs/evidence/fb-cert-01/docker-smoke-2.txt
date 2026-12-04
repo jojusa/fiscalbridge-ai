@@ -1,0 +1,40 @@
+health=healthy
+ok   GET / -> 200
+ok   page CSP has a nonce and strict-dynamic
+ok   page CSP has no unsafe-eval in production
+ok   X-Content-Type-Options nosniff
+ok   Referrer-Policy strict-origin-when-cross-origin
+ok   a page visit sets no session cookie (lazy sessions)
+ok   landing shows the synthetic-data notice
+ok   cross-site POST /api/demo -> 403
+ok   POST /api/demo -> 201
+ok   session cookie is HttpOnly, SameSite=Lax, Secure
+ok   run created (run ID present)
+ok   GET /dashboard -> 200
+ok   GET /reconciled -> 200
+ok   GET /pending -> 200
+ok   GET /anomalies -> 200
+ok   GET /review -> 200
+ok   GET /export -> 200
+ok   GET /configure -> 200
+ok   export csv -> 200 (19093 chars)
+ok   API response is no-store
+ok   the same run without the cookie -> 404 (uniform 404)
+ok   GET /third-party-licenses/inter-OFL-1.1.txt -> 200
+ok   GET /third-party-licenses/space-grotesk-OFL-1.1.txt -> 200
+ok   GET /third-party-licenses/ibm-plex-mono-OFL-1.1.txt -> 200
+ok   GET /third-party-licenses/zod-MIT.txt -> 200
+ok   GET /third-party-licenses/noble-hashes-MIT.txt -> 200
+ok   /_next/image is not served (404): no image optimizer
+failures: 0
+fiscalbridge-ai-fiscalbridge-web-1 116.5MiB / 1GiB
+--- container log ---
+Listening on all interfaces (0.0.0.0) because FISCALBRIDGE_BIND_HOST is set.
+Ôû▓ Next.js 16.4.6
+- Local:         http://localhost:3000
+- Network:       http://0.0.0.0:3000
+Ô£ô Ready in 0ms
+Ô£ô Running next.config took 2ms
+{"level":"info","timestamp":"2026-12-03T05:19:08.679Z","action":"configure_ai","outcomeCode":"DETERMINISTIC","code":"AI_MODE_SELECTED"}
+{"level":"warn","timestamp":"2026-12-03T05:19:29.400Z","action":"api_request","code":"CROSS_SITE_REQUEST_REJECTED"}
+done

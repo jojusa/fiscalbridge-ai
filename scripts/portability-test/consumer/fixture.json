@@ -1,0 +1,97 @@
+{
+  "description": "Synthetic portability fixture (Requirement 2.2). Demo with synthetic data. Not production financial software. Minor units are base-10 strings; both pairs are above 2^53 (9007199254740992).",
+  "bank": [
+    {
+      "movementId": "BANK-port-0001",
+      "accountScopeId": "DEMO-ACC-001",
+      "date": "2026-03-02",
+      "signedAmount": { "minorUnits": "12345678901234567", "currency": "COP", "scale": 2 },
+      "direction": "Inflow",
+      "originalAmountText": "123456789012345.67",
+      "originalReference": "INV-0042",
+      "normalizedReference": "INV0042",
+      "description": "Transfer from Acme Demo Ltd",
+      "originalValues": { "date": "2026-03-02", "amount": "123456789012345.67", "reference": "INV-0042" },
+      "sourceRowNumber": 2
+    },
+    {
+      "movementId": "BANK-port-0002",
+      "accountScopeId": "DEMO-ACC-001",
+      "date": "2026-03-05",
+      "signedAmount": { "minorUnits": "-9007199254740993", "currency": "COP", "scale": 2 },
+      "direction": "Outflow",
+      "originalAmountText": "-90071992547409.93",
+      "originalReference": "PAY-7781",
+      "normalizedReference": "PAY7781",
+      "description": "Supplier payment Demo Widgets SAS",
+      "originalValues": { "date": "2026-03-05", "amount": "-90071992547409.93", "reference": "PAY-7781" },
+      "sourceRowNumber": 3
+    }
+  ],
+  "ledger": [
+    {
+      "movementId": "LEDGER-port-0001",
+      "accountScopeId": "DEMO-ACC-001",
+      "date": "2026-03-02",
+      "signedAmount": { "minorUnits": "12345678901234567", "currency": "COP", "scale": 2 },
+      "direction": "Inflow",
+      "originalAmountText": "123456789012345.67",
+      "originalReference": "inv 0042",
+      "normalizedReference": "INV0042",
+      "description": "Invoice INV-0042 Acme Demo Ltd",
+      "originalValues": { "date": "2026-03-02", "debit": "123456789012345.67", "credit": "", "reference": "inv 0042" },
+      "sourceRowNumber": 2
+    },
+    {
+      "movementId": "LEDGER-port-0002",
+      "accountScopeId": "DEMO-ACC-001",
+      "date": "2026-03-04",
+      "signedAmount": { "minorUnits": "-9007199254740993", "currency": "COP", "scale": 2 },
+      "direction": "Outflow",
+      "originalAmountText": "90071992547409.93",
+      "originalReference": "RCPT-0099",
+      "normalizedReference": "RCPT0099",
+      "description": "Payment to Demo Widgets SAS",
+      "originalValues": { "date": "2026-03-04", "debit": "", "credit": "90071992547409.93", "reference": "RCPT-0099" },
+      "sourceRowNumber": 3
+    }
+  ],
+  "expected": {
+    "matches": [
+      {
+        "ruleId": "R1_EXACT",
+        "status": "Auto_Reconciled",
+        "confidenceLevel": "High",
+        "bankMovementId": "BANK-port-0001",
+        "ledgerMovementId": "LEDGER-port-0001",
+        "amountDifferenceMinorUnits": "0",
+        "dateDifferenceDays": 0
+      },
+      {
+        "ruleId": "R3_AMOUNT_DATE",
+        "status": "Pending_Review",
+        "confidenceLevel": "Low",
+        "bankMovementId": "BANK-port-0002",
+        "ledgerMovementId": "LEDGER-port-0002",
+        "amountDifferenceMinorUnits": "0",
+        "dateDifferenceDays": 1
+      }
+    ],
+    "anomalyCount": 0,
+    "movementStatus": {
+      "BANK-port-0001": "Auto_Reconciled",
+      "BANK-port-0002": "Pending_Review",
+      "LEDGER-port-0001": "Auto_Reconciled",
+      "LEDGER-port-0002": "Pending_Review"
+    },
+    "summaryCOP": {
+      "bankCount": 2,
+      "ledgerCount": 2,
+      "bankTotalMinorUnits": "21352878155975560",
+      "ledgerTotalMinorUnits": "21352878155975560",
+      "reconciledAmountMinorUnits": "12345678901234567",
+      "pendingAmountMinorUnits": "9007199254740993",
+      "reconciliationRate": "50.0"
+    }
+  }
+}

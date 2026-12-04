@@ -1,0 +1,40 @@
+# Docker build context of apps/web/Dockerfile (context = repository root).
+# Keep out anything that is generated, private or not needed to build the web app.
+.git
+.kiro
+.vscode
+.idea
+
+# Dependencies and build output are created inside the image. A stale *.tsbuildinfo would make
+# `tsc -b` skip work and leave dist/ empty.
+**/node_modules
+**/dist
+**/.next
+**/*.tsbuildinfo
+**/coverage
+**/test-results
+**/playwright-report
+**/blob-report
+**/next-env.d.ts
+
+# Secrets and local configuration: never part of an image.
+.env
+.env.*
+!.env.example
+
+# Not needed to build the web app.
+reports
+docs
+tests
+test-support
+fixtures
+# The E2E sources of apps/web are type-checked by `next build` and import the demo data types.
+scripts/*
+!scripts/demo-generator
+scripts/demo-generator/*
+!scripts/demo-generator/demo-data.mjs
+!scripts/demo-generator/demo-data.d.mts
+examples/src
+examples/dist
+compose.yaml
+**/*.log

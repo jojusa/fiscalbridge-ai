@@ -1,0 +1,242 @@
+
+ RUN  v5.1.2 <repo>
+
+ ÔØ» |tooling| scripts/tests/deployment-config.test.mjs (37 tests | 3 failed) 32ms
+   ÔØ» compose.yaml defaults (11)
+     ├ù publishes the port on 127.0.0.1 unless the operator chooses otherwise 15ms
+     ├ù defaults FISCALBRIDGE_TRUSTED_PROXY_HOPS to 0 7ms
+     ├ù drops privileges: read-only root, no capabilities, no new privileges, bounded resources 2ms
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ» Failed Tests 3 ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»
+
+ FAIL  |tooling| scripts/tests/deployment-config.test.mjs > compose.yaml defaults > publishes the port on 127.0.0.1 unless the operator chooses otherwise
+AssertionError: expected 'name: fiscalbridge-ai\n\nservices:\n ÔÇª' to contain '"${FISCALBRIDGE_HOST_BIND:-127.0.0.1}ÔÇª'
+
+- Expected
++ Received
+
+- "${FISCALBRIDGE_HOST_BIND:-127.0.0.1}:${FISCALBRIDGE_HOST_PORT:-3000}:3000"
++ name: fiscalbridge-ai
++
++ services:
++   fiscalbridge-web:
++     image: fiscalbridge-web:${FISCALBRIDGE_IMAGE_TAG:-local}
++     build:
++       context: .
++       dockerfile: apps/web/Dockerfile
++     init: true
++     restart: on-failure:5
++
++     ports:
++       - "${FISCALBRIDGE_HOST_BIND:-0.0.0.0}:${FISCALBRIDGE_HOST_PORT:-3000}:3000"
++
++     environment:
++       NODE_ENV: production
++       PORT: "3000"
++       FISCALBRIDGE_BIND_HOST: "0.0.0.0"
++       FISCALBRIDGE_INSECURE_COOKIES: "${FISCALBRIDGE_INSECURE_COOKIES:-false}"
++       FISCALBRIDGE_SESSION_TTL_MINUTES: "${FISCALBRIDGE_SESSION_TTL_MINUTES:-30}"
++       FISCALBRIDGE_SESSION_ACTIVE_GRACE_MINUTES: "${FISCALBRIDGE_SESSION_ACTIVE_GRACE_MINUTES:-10}"
++       FISCALBRIDGE_TRUSTED_PROXY_HOPS: "${FISCALBRIDGE_TRUSTED_PROXY_HOPS:-1}"
++       AI_MODE: "${AI_MODE:-deterministic}"
++       AI_REAL_PROVIDER_ENABLED: "${AI_REAL_PROVIDER_ENABLED:-false}"
++       NODE_OPTIONS: "--max-old-space-size=768"
++
++     mem_limit: 1g
++     memswap_limit: 1g
++     cpus: 1.0
++     pids_limit: 256
++
++     read_only: false
++     tmpfs:
++       - /tmp:size=16m,mode=1777
++     cap_drop:
++       - ALL
++     security_opt:
++       - no-new-privileges:true
++
++     healthcheck:
++       test:
++         - CMD
++         - node
++         - -e
++         - "fetch('http://127.0.0.1:3000/samples/bank.csv', { signal: AbortSignal.timeout(4000) }).then((response) => process.exit(response.ok ? 0 : 1), () => process.exit(1))"
++       interval: 30s
++       timeout: 5s
++       start_period: 20s
++       retries: 3
++
++     networks:
++       - fiscalbridge-net
++
++ networks:
++   fiscalbridge-net:
++     name: fiscalbridge-net
++
+
+ ÔØ» scripts/tests/deployment-config.test.mjs:42:18
+     40|
+     41|   it("publishes the port on 127.0.0.1 unless the operator chooses otheÔÇª
+     42|     expect(body).toContain('"${FISCALBRIDGE_HOST_BIND:-127.0.0.1}:${FIÔÇª
+       |                  ^
+     43|   });
+     44|
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[1/3]ÔÄ»
+
+ FAIL  |tooling| scripts/tests/deployment-config.test.mjs > compose.yaml defaults > defaults FISCALBRIDGE_TRUSTED_PROXY_HOPS to 0
+AssertionError: expected 'name: fiscalbridge-ai\n\nservices:\n ÔÇª' to contain 'FISCALBRIDGE_TRUSTED_PROXY_HOPS: "${FÔÇª'
+
+- Expected
++ Received
+
+- FISCALBRIDGE_TRUSTED_PROXY_HOPS: "${FISCALBRIDGE_TRUSTED_PROXY_HOPS:-0}"
++ name: fiscalbridge-ai
++
++ services:
++   fiscalbridge-web:
++     image: fiscalbridge-web:${FISCALBRIDGE_IMAGE_TAG:-local}
++     build:
++       context: .
++       dockerfile: apps/web/Dockerfile
++     init: true
++     restart: on-failure:5
++
++     ports:
++       - "${FISCALBRIDGE_HOST_BIND:-0.0.0.0}:${FISCALBRIDGE_HOST_PORT:-3000}:3000"
++
++     environment:
++       NODE_ENV: production
++       PORT: "3000"
++       FISCALBRIDGE_BIND_HOST: "0.0.0.0"
++       FISCALBRIDGE_INSECURE_COOKIES: "${FISCALBRIDGE_INSECURE_COOKIES:-false}"
++       FISCALBRIDGE_SESSION_TTL_MINUTES: "${FISCALBRIDGE_SESSION_TTL_MINUTES:-30}"
++       FISCALBRIDGE_SESSION_ACTIVE_GRACE_MINUTES: "${FISCALBRIDGE_SESSION_ACTIVE_GRACE_MINUTES:-10}"
++       FISCALBRIDGE_TRUSTED_PROXY_HOPS: "${FISCALBRIDGE_TRUSTED_PROXY_HOPS:-1}"
++       AI_MODE: "${AI_MODE:-deterministic}"
++       AI_REAL_PROVIDER_ENABLED: "${AI_REAL_PROVIDER_ENABLED:-false}"
++       NODE_OPTIONS: "--max-old-space-size=768"
++
++     mem_limit: 1g
++     memswap_limit: 1g
++     cpus: 1.0
++     pids_limit: 256
++
++     read_only: false
++     tmpfs:
++       - /tmp:size=16m,mode=1777
++     cap_drop:
++       - ALL
++     security_opt:
++       - no-new-privileges:true
++
++     healthcheck:
++       test:
++         - CMD
++         - node
++         - -e
++         - "fetch('http://127.0.0.1:3000/samples/bank.csv', { signal: AbortSignal.timeout(4000) }).then((response) => process.exit(response.ok ? 0 : 1), () => process.exit(1))"
++       interval: 30s
++       timeout: 5s
++       start_period: 20s
++       retries: 3
++
++     networks:
++       - fiscalbridge-net
++
++ networks:
++   fiscalbridge-net:
++     name: fiscalbridge-net
++
+
+ ÔØ» scripts/tests/deployment-config.test.mjs:51:18
+     49|     ["AI_REAL_PROVIDER_ENABLED", "false"],
+     50|   ])("defaults %s to %s", (name, value) => {
+     51|     expect(body).toContain(`${name}: "\${${name}:-${value}}"`);
+       |                  ^
+     52|   });
+     53|
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[2/3]ÔÄ»
+
+ FAIL  |tooling| scripts/tests/deployment-config.test.mjs > compose.yaml defaults > drops privileges: read-only root, no capabilities, no new privileges, bounded resources
+AssertionError: expected 'name: fiscalbridge-ai\n\nservices:\n ÔÇª' to match /^\s*read_only: true$/m
+
+- Expected:
+/^\s*read_only: true$/m
+
++ Received:
+"name: fiscalbridge-ai
+
+services:
+  fiscalbridge-web:
+    image: fiscalbridge-web:${FISCALBRIDGE_IMAGE_TAG:-local}
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    init: true
+    restart: on-failure:5
+
+    ports:
+      - \"${FISCALBRIDGE_HOST_BIND:-0.0.0.0}:${FISCALBRIDGE_HOST_PORT:-3000}:3000\"
+
+    environment:
+      NODE_ENV: production
+      PORT: \"3000\"
+      FISCALBRIDGE_BIND_HOST: \"0.0.0.0\"
+      FISCALBRIDGE_INSECURE_COOKIES: \"${FISCALBRIDGE_INSECURE_COOKIES:-false}\"
+      FISCALBRIDGE_SESSION_TTL_MINUTES: \"${FISCALBRIDGE_SESSION_TTL_MINUTES:-30}\"
+      FISCALBRIDGE_SESSION_ACTIVE_GRACE_MINUTES: \"${FISCALBRIDGE_SESSION_ACTIVE_GRACE_MINUTES:-10}\"
+      FISCALBRIDGE_TRUSTED_PROXY_HOPS: \"${FISCALBRIDGE_TRUSTED_PROXY_HOPS:-1}\"
+      AI_MODE: \"${AI_MODE:-deterministic}\"
+      AI_REAL_PROVIDER_ENABLED: \"${AI_REAL_PROVIDER_ENABLED:-false}\"
+      NODE_OPTIONS: \"--max-old-space-size=768\"
+
+    mem_limit: 1g
+    memswap_limit: 1g
+    cpus: 1.0
+    pids_limit: 256
+
+    read_only: false
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - \"fetch('http://127.0.0.1:3000/samples/bank.csv', { signal: AbortSignal.timeout(4000) }).then((response) => process.exit(response.ok ? 0 : 1), () => process.exit(1))\"
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+    networks:
+      - fiscalbridge-net
+
+networks:
+  fiscalbridge-net:
+    name: fiscalbridge-net
+"
+
+ ÔØ» scripts/tests/deployment-config.test.mjs:59:18
+     57|
+     58|   it("drops privileges: read-only root, no capabilities, no new privilÔÇª
+     59|     expect(body).toMatch(/^\s*read_only: true$/m);
+       |                  ^
+     60|     expect(body).toMatch(/cap_drop:\s*\n\s*- ALL/);
+     61|     expect(body).toContain("no-new-privileges:true");
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[3/3]ÔÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 34 passed (37)
+   Start at  14:02:00
+   Duration  301ms (tests 48%, import 36%, transform 9%, worker 7%)
+

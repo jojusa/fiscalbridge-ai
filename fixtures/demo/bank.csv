@@ -1,0 +1,35 @@
+Date,Transaction ID,Description,Reference,Amount,Currency
+2026-01-08,DEMO-TX-000001,Transfer from Sierra Demo Energy,FV-0415,11125869.49,COP
+2026-01-09,DEMO-TX-000002,Transfer from Polaris Demo Media,RC-4110,37729524.46,COP
+2026-01-09,DEMO-TX-000003,Transfer from Sierra Demo Energy,TRF-78711,2417133.37,COP
+2026-01-10,DEMO-TX-000004,Transfer from Vega Demo Pharma,TRF-45601,16358316.74,COP
+2026-01-12,DEMO-TX-000005,Card payment Atlas Demo Builders,POS-120840,-45412061.10,COP
+2026-01-12,DEMO-TX-000006,Card payment Atlas Demo Builders,POS-120840,-45412061.10,COP
+2026-01-16,DEMO-TX-000007,Transfer from Sierra Demo Energy,FV-9956,38972576.79,COP
+2026-01-18,DEMO-TX-000008,Debit transfer Nimbus Demo Logistics,,-14161301.33,COP
+2026-01-18,DEMO-TX-000009,Payment to Lumen Demo Studio,CE-2084,-26369380.96,COP
+2026-01-22,DEMO-TX-000010,Payment to Cobalt Demo Textiles,CE-6294,-11752904.88,COP
+2026-01-26,DEMO-TX-000011,Transfer from Nimbus Demo Logistics,TRF-54081,0.00,COP
+2026-01-30,DEMO-TX-000012,Payment to Sierra Demo Energy,,-46088889.55,COP
+2026-02-02,DEMO-TX-000013,Payment to Orion Demo Foods,,-46088889.55,COP
+2026-02-03,DEMO-TX-000014,Transfer from Atlas Demo Builders,TRF-45279,5476426.00,BRL
+2026-02-05,DEMO-TX-000015,Comisión manejo de cuenta,,-44205.40,COP
+2026-02-06,DEMO-TX-000016,Batch deposit Atlas Demo Builders,LOTE-3370,4069133.71,COP
+2026-02-07,DEMO-TX-000017,Import payment Orion Demo Foods,IMP-6271,-1867.03,USD
+2026-02-10,DEMO-TX-000018,Deposit Lumen Demo Studio,,21362221.82,COP
+2026-02-12,DEMO-TX-000019,Batch deposit Sierra Demo Energy,lote 3370,17082678.43,COP
+2026-02-13,DEMO-TX-000020,Deposit Atlas Demo Builders,,294322.52,COP
+2026-02-19,DEMO-TX-000021,GMF 4x1000,,-22596.80,COP
+2026-02-21,DEMO-TX-000022,Transfer from Andes Demo Hardware,RC-9301,16606198.76,COP
+2026-02-21,DEMO-TX-000023,Wire transfer fee,,-23576.54,COP
+2026-02-22,DEMO-TX-000024,Transfer from Nimbus Demo Logistics,TRF-23640,"1.234.567,89",COP
+2026-02-26,DEMO-TX-000025,Payment to Sierra Demo Energy,CE-8937,-26315962.20,COP
+2026-02-28,DEMO-TX-000026,Payroll transfer Pulse Demo Payroll Services,NOM-1656,-41091419.89,COP
+2026-02-30,DEMO-TX-000027,Transfer from Delta Demo Printing,TRF-86640,7477280.58,COP
+2026-03-01,DEMO-TX-000028,Transfer from Orion Demo Foods,FV-0388,35442991.51,COP
+2026-03-05,DEMO-TX-000029,Deposit Polaris Demo Media,TRF-39006,6240082.73,COP
+2026-03-05,DEMO-TX-000030,Payroll batch transfer,,-46885799.34,COP
+2026-03-09,DEMO-TX-000031,Export receipt Polaris Demo Media,EXP-1059,1984.91,EUR
+2026-03-10,DEMO-TX-000032,Transfer from Cobalt Demo Textiles,RC-6360,35272643.14,COP
+2026-03-14,DEMO-TX-000033,Card purchase Cobalt Demo Textiles,POS-010039,-25964994.09,COP
+2026-03-15,DEMO-TX-000034,Transfer from Orion Demo Foods,TRF-30197,6614282.38

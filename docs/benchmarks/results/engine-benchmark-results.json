@@ -1,0 +1,287 @@
+{
+  "benchmark": "reconciliation-core reconcile()",
+  "gate": "PASS",
+  "thresholdMedianMs": "5000.000",
+  "warmupRuns": 2,
+  "measuredRuns": 10,
+  "environment": {
+    "recordedAt": "2026-12-04T19:47:26.298Z",
+    "cpuModel": "AMD Ryzen 9 270 w/ Radeon 780M Graphics",
+    "logicalCores": 16,
+    "totalMemoryBytes": 50748133376,
+    "os": "Windows_NT 10.0.26300 (win32 x64)",
+    "osVersion": "Windows 11 Pro",
+    "nodeVersion": "v24.22.1",
+    "v8Version": "13.6.233.17-node.58",
+    "commitHash": "none (no commit yet)",
+    "workingTreeDirty": true,
+    "seed": 20261204
+  },
+  "scenarios": [
+    {
+      "scenario": "Typical",
+      "scenarioSeed": 20261204,
+      "bankMovements": 5000,
+      "ledgerMovements": 5000,
+      "warmupRuns": 2,
+      "measuredRunCount": 10,
+      "wallTimeMs": {
+        "median": "211.634",
+        "p95": "235.981",
+        "min": "194.003",
+        "max": "235.981",
+        "runs": [
+          "198.350",
+          "209.500",
+          "201.252",
+          "232.448",
+          "223.045",
+          "213.768",
+          "194.003",
+          "198.738",
+          "234.496",
+          "235.981"
+        ]
+      },
+      "peakHeapUsedBytes": 105891840,
+      "peakHeapDeltaBytes": 80933400,
+      "medianPeakHeapUsedBytes": 104404788,
+      "baselineHeapUsedBytes": 20356912,
+      "gcCountPerRun": [
+        1,
+        2,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1
+      ],
+      "maxRssBytes": 259293184,
+      "heapSizeLimitBytes": 4496293888,
+      "datasetGenerationMs": 19,
+      "sanity": {
+        "matches": 4343,
+        "anomalies": 2946,
+        "matchesByRuleAndStatus": {
+          "R1_EXACT/Auto_Reconciled": 1665,
+          "R1_EXACT/Pending_Review": 511,
+          "R2_REFERENCE/Auto_Reconciled": 738,
+          "R3_AMOUNT_DATE/Pending_Review": 986,
+          "R4_AMOUNT_DIFFERENCE/Pending_Review": 443
+        },
+        "anomaliesByType": {
+          "Ambiguous_Match": 352,
+          "Amount_Difference": 443,
+          "Currency_Mismatch": 135,
+          "Possible_Bank_Fee": 171,
+          "Potential_Duplicate": 161,
+          "Reference_Collision": 189,
+          "Unmatched_Bank_Movement": 677,
+          "Unmatched_Ledger_Movement": 818
+        },
+        "movementStatus": {
+          "Auto_Reconciled": 4806,
+          "Pending_Review": 3528,
+          "Unmatched": 1666
+        },
+        "saturatedAmbiguities": 0
+      },
+      "withinTarget": true
+    },
+    {
+      "scenario": "Repeated_References",
+      "scenarioSeed": 20261205,
+      "bankMovements": 5000,
+      "ledgerMovements": 5000,
+      "warmupRuns": 2,
+      "measuredRunCount": 10,
+      "wallTimeMs": {
+        "median": "204.163",
+        "p95": "255.320",
+        "min": "178.540",
+        "max": "255.320",
+        "runs": [
+          "226.508",
+          "212.335",
+          "185.546",
+          "178.540",
+          "191.083",
+          "195.991",
+          "223.892",
+          "243.670",
+          "255.320",
+          "195.530"
+        ]
+      },
+      "peakHeapUsedBytes": 99674960,
+      "peakHeapDeltaBytes": 75161696,
+      "medianPeakHeapUsedBytes": 99214480,
+      "baselineHeapUsedBytes": 19749440,
+      "gcCountPerRun": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "maxRssBytes": 242335744,
+      "heapSizeLimitBytes": 4496293888,
+      "datasetGenerationMs": 15,
+      "sanity": {
+        "matches": 4232,
+        "anomalies": 2573,
+        "matchesByRuleAndStatus": {
+          "R1_EXACT/Pending_Review": 423,
+          "R2_REFERENCE/Pending_Review": 2462,
+          "R3_AMOUNT_DATE/Pending_Review": 827,
+          "R4_AMOUNT_DIFFERENCE/Pending_Review": 520
+        },
+        "anomaliesByType": {
+          "Amount_Difference": 520,
+          "Reference_Collision": 517,
+          "Unmatched_Bank_Movement": 768,
+          "Unmatched_Ledger_Movement": 768
+        },
+        "movementStatus": {
+          "Pending_Review": 8464,
+          "Unmatched": 1536
+        },
+        "saturatedAmbiguities": 0
+      },
+      "withinTarget": true
+    },
+    {
+      "scenario": "Identical_Amounts",
+      "scenarioSeed": 20261206,
+      "bankMovements": 5000,
+      "ledgerMovements": 5000,
+      "warmupRuns": 2,
+      "measuredRunCount": 10,
+      "wallTimeMs": {
+        "median": "1958.505",
+        "p95": "2876.771",
+        "min": "1299.886",
+        "max": "2876.771",
+        "runs": [
+          "2088.320",
+          "2036.954",
+          "1844.935",
+          "1954.860",
+          "1658.139",
+          "1299.886",
+          "1962.151",
+          "2876.771",
+          "2136.786",
+          "1766.707"
+        ]
+      },
+      "peakHeapUsedBytes": 426491016,
+      "peakHeapDeltaBytes": 259934624,
+      "medianPeakHeapUsedBytes": 410889332,
+      "baselineHeapUsedBytes": 90704624,
+      "gcCountPerRun": [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "maxRssBytes": 591683584,
+      "heapSizeLimitBytes": 4496293888,
+      "datasetGenerationMs": 11,
+      "sanity": {
+        "matches": 98317,
+        "anomalies": 5054,
+        "matchesByRuleAndStatus": {
+          "R1_EXACT/Auto_Reconciled": 372,
+          "R2_REFERENCE/Auto_Reconciled": 2101,
+          "R3_AMOUNT_DATE/Pending_Review": 95844
+        },
+        "anomaliesByType": {
+          "Ambiguous_Match": 5054
+        },
+        "movementStatus": {
+          "Auto_Reconciled": 4946,
+          "Pending_Review": 5054
+        },
+        "saturatedAmbiguities": 5054
+      },
+      "withinTarget": true
+    },
+    {
+      "scenario": "Large_Ambiguity",
+      "scenarioSeed": 20261207,
+      "bankMovements": 5000,
+      "ledgerMovements": 5000,
+      "warmupRuns": 2,
+      "measuredRunCount": 10,
+      "wallTimeMs": {
+        "median": "3169.174",
+        "p95": "6454.462",
+        "min": "2579.739",
+        "max": "6454.462",
+        "runs": [
+          "4223.658",
+          "3229.671",
+          "2762.000",
+          "2778.519",
+          "3317.436",
+          "3108.678",
+          "2825.228",
+          "3259.001",
+          "2579.739",
+          "6454.462"
+        ]
+      },
+      "peakHeapUsedBytes": 691062536,
+      "peakHeapDeltaBytes": 397386784,
+      "medianPeakHeapUsedBytes": 689289880,
+      "baselineHeapUsedBytes": 154233272,
+      "gcCountPerRun": [
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23
+      ],
+      "maxRssBytes": 857837568,
+      "heapSizeLimitBytes": 4496293888,
+      "datasetGenerationMs": 20,
+      "sanity": {
+        "matches": 160000,
+        "anomalies": 10300,
+        "matchesByRuleAndStatus": {
+          "R1_EXACT/Pending_Review": 80000,
+          "R3_AMOUNT_DATE/Pending_Review": 80000
+        },
+        "anomaliesByType": {
+          "Ambiguous_Match": 10000,
+          "Potential_Duplicate": 300
+        },
+        "movementStatus": {
+          "Pending_Review": 10000
+        },
+        "saturatedAmbiguities": 10000
+      },
+      "withinTarget": true
+    }
+  ]
+}

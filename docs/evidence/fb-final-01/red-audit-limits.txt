@@ -1,0 +1,254 @@
+
+ RUN  v5.1.2 <repo>
+
+ ÔØ» |unit| packages/reconciliation-persistence/src/in-memory/adapter.test.ts (40 tests | 11 failed) 122ms
+   ÔØ» limits (2)
+     ├ù defaults to 100 sessions, 500,000 movements, 256 MiB and 1,000 retained deletion records 14ms
+     ├ù rejects invalid limits at startup 2ms
+   ÔØ» Audit_Log limits of live sessions (no silent loss, no eviction) (9)
+     ├ù refuses an append beyond the per-session limit and keeps every earlier record in order 2ms
+     ├ù refuses an append beyond the global record limit with CAPACITY_EXCEEDED 1ms
+     ├ù refuses an append that would exceed the stored-bytes limit 1ms
+     ├ù canAppend answers like append without writing 1ms
+     ├ù refuses run creation whose audit record does not fit, storing nothing 1ms
+     ├ù refuses a decision whose audit record does not fit: Run_Version, decisions and idempotency stay unchanged 1ms
+     ├ù stores an import together with its audit record, or neither 2ms
+     ├ù does not add the audit records of an import that already exists (deduplicated) 1ms
+     ├ù always accepts a deletion record at the limits, and erasing a session frees its records 1ms
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ» Failed Tests 11 ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»
+
+ FAIL  |unit| packages/reconciliation-persistence/src/in-memory/adapter.test.ts > limits > defaults to 100 sessions, 500,000 movements, 256 MiB and 1,000 retained deletion records
+AssertionError: expected { maxActiveSessions: 100, ÔÇª(3) } to deeply equal { maxActiveSessions: 100, ÔÇª(5) }
+
+- Expected
++ Received
+
+  {
+    "maxActiveSessions": 100,
+-   "maxAuditRecordsPerSession": 2000,
+    "maxRetainedDeletionRecords": 1000,
+-   "maxStoredAuditRecords": 50000,
+    "maxStoredBytes": 268435456,
+    "maxStoredMovements": 500000,
+  }
+
+ ÔØ» packages/reconciliation-persistence/src/in-memory/adapter.test.ts:89:37
+     87|   it("defaults to 100 sessions, 500,000 movements, 256 MiB and 1,000 rÔÇª
+     88|     expect(createInMemoryAdapter().limits).toEqual(DEFAULT_CAPACITY_LIÔÇª
+     89|     expect(DEFAULT_CAPACITY_LIMITS).toEqual({
+       |                                     ^
+     90|       maxActiveSessions: 100,
+     91|       maxStoredMovements: 500_000,
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[1/11]ÔÄ»
+
+ FAIL  |unit| packages/reconciliation-persistence/src/in-memory/adapter.test.ts > limits > rejects invalid limits at startup
+AssertionError: expected function to throw an error, but it didn't
+ ÔØ» packages/reconciliation-persistence/src/in-memory/adapter.test.ts:106:87
+    104|     expect(() => createInMemoryAdapter({ limits: { maxRetainedDeletionÔÇª
+    105|     // A limit of 0 would refuse every audited operation.
+    106|     expect(() => createInMemoryAdapter({ limits: { maxAuditRecordsPerSÔÇª
+       |                                                                                       ^
+    107|     expect(() => createInMemoryAdapter({ limits: { maxStoredAuditRecorÔÇª
+    108|   });
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[2/11]ÔÄ»
+
+ FAIL  |unit| packages/reconciliation-persistence/src/in-memory/adapter.test.ts > Audit_Log limits of live sessions (no silent loss, no eviction) > refuses an append beyond the per-session limit and keeps every earlier record in order
+AssertionError: expected { ok: true, value: undefined } to deeply equal { ok: false, ÔÇª(1) }
+
+- Expected
++ Received
+
+  {
+-   "error": "SESSION_LIMIT_EXCEEDED",
+-   "ok": false,
++   "ok": true,
++   "value": undefined,
+  }
+
+ ÔØ» packages/reconciliation-persistence/src/in-memory/adapter.test.ts:562:78
+    560|     await fill(adapter, S1, 3);
+    561|     const before = await adapter.audit.list(S1);
+    562|     expect(await adapter.audit.append(S1, auditRecord("a-4", "export_rÔÇª
+       |                                                                              ^
+    563|     expect(await adapter.audit.list(S1)).toEqual(before);
+    564|     expect(adapter.usage().refusedAuditRecords).toBe(1);
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[3/11]ÔÄ»
+
+ FAIL  |unit| packages/reconciliation-persistence/src/in-memory/adapter.test.ts > Audit_Log limits of live sessions (no silent loss, no eviction) > refuses an append beyond the global record limit with CAPACITY_EXCEEDED
+AssertionError: expected undefined to be 4 // Object.is equality
+
+- Expected:
+4
+
++ Received:
+undefined
+
+ ÔØ» packages/reconciliation-persistence/src/in-memory/adapter.test.ts:575:48
+    573|     await fill(adapter, S1, 3);
+    574|     await fill(adapter, S2, 1);
+    575|     expect(adapter.usage().storedAuditRecords).toBe(4);
+       |                                                ^
+    576|     expect(await adapter.audit.append(S2, auditRecord("b-2", "export_rÔÇª
+    577|     expect(adapter.usage().storedAuditRecords).toBe(4);
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[4/11]ÔÄ»
+
+ FAIL  |unit| packages/reconciliation-persistence/src/in-memory/adapter.test.ts > Audit_Log limits of live sessions (no silent loss, no eviction) > refuses an append that would exceed the stored-bytes limit
+AssertionError: expected { ok: true, value: undefined } to deeply equal { ok: false, ÔÇª(1) }
+
+- Expected
++ Received
+
+  {
+-   "error": "CAPACITY_EXCEEDED",
+-   "ok": false,
++   "ok": true,
++   "value": undefined,
+  }
+
+ ÔØ» packages/reconciliation-persistence/src/in-memory/adapter.test.ts:590:84
+    588|     expect(sessionBytes).toBeLessThan(withOne);
+    589|     await fill(adapter, S1, 1);
+    590|     expect(await adapter.audit.append(S1, auditRecord("fill-01-2", "exÔÇª
+       |                                                                                    ^
+    591|     expect((await adapter.audit.list(S1)).length).toBe(1);
+    592|   });
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[5/11]ÔÄ»
+
+ FAIL  |unit| packages/reconciliation-persistence/src/in-memory/adapter.test.ts > Audit_Log limits of live sessions (no silent loss, no eviction) > canAppend answers like append without writing
+TypeError: adapter.audit.canAppend is not a function
+ ÔØ» packages/reconciliation-persistence/src/in-memory/adapter.test.ts:597:32
+    595|     const adapter = createInMemoryAdapter({ limits: { maxAuditRecordsPÔÇª
+    596|     await withSession(adapter, S1);
+    597|     expect(await adapter.audit.canAppend(S1, 2)).toEqual({ ok: true, vÔÇª
+       |                                ^
+    598|     expect(await adapter.audit.canAppend(S1, 3)).toEqual({ ok: false, ÔÇª
+    599|     expect(await adapter.audit.canAppend(S2, 1)).toEqual({ ok: false, ÔÇª
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[6/11]ÔÄ»
+
+ FAIL  |unit| packages/reconciliation-persistence/src/in-memory/adapter.test.ts > Audit_Log limits of live sessions (no silent loss, no eviction) > refuses run creation whose audit record does not fit, storing nothing
+AssertionError: expected { ok: true, value: undefined } to deeply equal { ok: false, ÔÇª(1) }
+
+- Expected
++ Received
+
+  {
+-   "error": "SESSION_LIMIT_EXCEEDED",
+-   "ok": false,
++   "ok": true,
++   "value": undefined,
+  }
+
+ ÔØ» packages/reconciliation-persistence/src/in-memory/adapter.test.ts:608:62
+    606|     await fill(adapter, S1, 1);
+    607|     const before = stable(await snapshot(adapter, S1));
+    608|     expect(await createRun(adapter, S1, "run-1", uuidOf(1))).toEqual({ÔÇª
+       |                                                              ^
+    609|     expect(stable(await snapshot(adapter, S1))).toEqual(before);
+    610|     expect(await adapter.runs.get(S1, "run-1")).toBeUndefined();
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[7/11]ÔÄ»
+
+ FAIL  |unit| packages/reconciliation-persistence/src/in-memory/adapter.test.ts > Audit_Log limits of live sessions (no silent loss, no eviction) > refuses a decision whose audit record does not fit: Run_Version, decisions and idempotency stay unchanged
+AssertionError: expected { ok: true, value: undefined } to deeply equal { ok: false, ÔÇª(1) }
+
+- Expected
++ Received
+
+  {
+-   "error": "SESSION_LIMIT_EXCEEDED",
+-   "ok": false,
++   "ok": true,
++   "value": undefined,
+  }
+
+ ÔØ» packages/reconciliation-persistence/src/in-memory/adapter.test.ts:619:87
+    617|     await fill(adapter, S1, 1);
+    618|     const before = stable(await snapshot(adapter, S1));
+    619|     expect(await adapter.runs.commitChange(S1, approveChange("run-1", ÔÇª
+       |                                                                                       ^
+    620|     expect(stable(await snapshot(adapter, S1))).toEqual(before);
+    621|     expect((await adapter.runs.get(S1, "run-1"))?.runVersion).toBe(0);
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[8/11]ÔÄ»
+
+ FAIL  |unit| packages/reconciliation-persistence/src/in-memory/adapter.test.ts > Audit_Log limits of live sessions (no silent loss, no eviction) > stores an import together with its audit record, or neither
+AssertionError: expected [] to deeply equal [ { recordId: 'a-import', ÔÇª(5) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "action": "import_movements",
+-     "actor": "50c9c4aeb40b5b206b6d98f516f8b8c0efd29ce2e56a76b345fb9240c225a1b7",
+-     "entityIds": [],
+-     "outcomeCode": "OK",
+-     "recordId": "a-import",
+-     "timestamp": "2026-01-01T00:00:00.000Z",
+-   },
+- ]
++ []
+
+ ÔØ» packages/reconciliation-persistence/src/in-memory/adapter.test.ts:633:42
+    631|     const stored = await adapter.imports.insert(S2, record, { ...IMPORÔÇª
+    632|     expect(stored).toEqual({ ok: true, value: { record, created: true ÔÇª
+    633|     expect(await adapter.audit.list(S2)).toEqual([audit]);
+       |                                          ^
+    634|
+    635|     await fill(adapter, S1, 1);
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[9/11]ÔÄ»
+
+ FAIL  |unit| packages/reconciliation-persistence/src/in-memory/adapter.test.ts > Audit_Log limits of live sessions (no silent loss, no eviction) > does not add the audit records of an import that already exists (deduplicated)
+AssertionError: expected [] to deeply equal [ 'a-1' ]
+
+- Expected
++ Received
+
+- [
+-   "a-1",
+- ]
++ []
+
+ ÔØ» packages/reconciliation-persistence/src/in-memory/adapter.test.ts:655:75
+    653|     });
+    654|     expect(again).toEqual({ ok: true, value: { record, created: false ÔÇª
+    655|     expect((await adapter.audit.list(S1)).map((entry) => entry.recordIÔÇª
+       |                                                                           ^
+    656|   });
+    657|
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[10/11]ÔÄ»
+
+ FAIL  |unit| packages/reconciliation-persistence/src/in-memory/adapter.test.ts > Audit_Log limits of live sessions (no silent loss, no eviction) > always accepts a deletion record at the limits, and erasing a session frees its records
+AssertionError: expected undefined to be 2 // Object.is equality
+
+- Expected:
+2
+
++ Received:
+undefined
+
+ ÔØ» packages/reconciliation-persistence/src/in-memory/adapter.test.ts:662:48
+    660|     await withSession(adapter, S1);
+    661|     await fill(adapter, S1, 2);
+    662|     expect(adapter.usage().storedAuditRecords).toBe(2);
+       |                                                ^
+    663|     expect((await adapter.sessions.deleteSessionData(S1, { auditRecordÔÇª
+    664|     expect((await adapter.audit.list(S1)).map((entry) => entry.recordIÔÇª
+
+ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[11/11]ÔÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  11 failed | 29 passed (40)
+   Start at  14:58:04
+   Duration  790ms (import 43%, transform 29%, tests 26%, worker 2%)
+

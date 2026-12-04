@@ -1,0 +1,38 @@
+
+> fiscalbridge-ai@0.0.0 examples:run
+> node scripts/run-examples.mjs
+
+  [exact-money] parsed minor units: 9007199254740993 at scale 2
+  [exact-money] formatted amount: 90071992547409.93
+  [exact-money] plus one minor unit: 90071992547409.94 (compare result 1)
+  [exact-money] formatted from minor units: 90071992547409.94
+  [exact-money] COP and USD share a currency: false
+  [exact-money] adding COP and USD is rejected with CURRENCY_MISMATCH
+ok examples:run: exact-money.ts
+  [explain-anomalies] deterministic: 26 explanations (Ambiguous_Match=3, Amount_Difference=3, Currency_Mismatch=2, Possible_Bank_Fee=3, Potential_Duplicate=2, Reference_Collision=2, Unmatched_Bank_Movement=7, Unmatched_Ledger_Movement=4)
+  [explain-anomalies] simulated AI: AI_ACCEPTED, source Simulated_AI, then CACHE_HIT
+  [explain-anomalies] rejected answer: fallback to Deterministic, reason CITATION_INVALID
+  [explain-anomalies] the Reconciliation_Result is unchanged: explanations never decide
+ok examples:run: explain-anomalies.ts
+  [import-row-errors] total rows 3, accepted 1, rejected 2
+  [import-row-errors] row 3 rejected with DATE_INVALID: The date cannot be parsed with the configured date format or does not exist.
+  [import-row-errors] row 4 rejected with AMOUNT_ZERO: The normalized amount is zero.
+ok examples:run: import-row-errors.ts
+  [in-memory-review-session] session example-session-000000000001
+  [in-memory-review-session] bank rows 29 accepted, ledger rows 24 accepted
+  [in-memory-review-session] run example-record-000000000006: 21 matches, as in the Expected_Results_Manifest
+  [in-memory-review-session] COP: bank 27, reconciled 117431895.21, pending 501175840.99, rate 22.2%, count split 2222 bps
+  [in-memory-review-session] EUR: bank 1, reconciled 0.00, pending 1984.91, rate 0.0%, count split 0 bps
+  [in-memory-review-session] USD: bank 1, reconciled 0.00, pending 1867.03, rate 0.0%, count split 0 bps
+  [in-memory-review-session] decisions: approve -> v1, replay, stale refused, reverse -> v2
+  [in-memory-review-session] explanation of Amount_Difference: Deterministic
+  [in-memory-review-session] export example-record-000000000006-reconciliation.csv: 55 lines at Run_Version 2
+  [in-memory-review-session] session data deleted; the run is gone
+ok examples:run: in-memory-review-session.ts
+  [reconcile-demo] bank rows 34 (accepted 29, rejected 5)
+  [reconcile-demo] ledger rows 28 (accepted 24, rejected 4)
+  [reconcile-demo] matches 21: R1_EXACT=6, R2_REFERENCE=4, R3_AMOUNT_DATE=8, R4_AMOUNT_DIFFERENCE=3
+  [reconcile-demo] match status: Auto_Reconciled=6, Pending_Review=15
+  [reconcile-demo] counts match the Expected_Results_Manifest
+ok examples:run: reconcile-demo.ts
+ok examples:run: 5 example(s) passed

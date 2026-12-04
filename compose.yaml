@@ -1,0 +1,85 @@
+# FiscalBridge AI Web_App (task 14.4). Demo with synthetic data. Not production financial software.
+#
+#   docker compose up --build -d          build the image and start the service
+#   docker compose ps                     the STATUS column shows "healthy" once the app answers
+#   docker compose down                   stop and remove the container and its network
+#
+# Isolation: every name below starts with "fiscalbridge", so this file never touches containers,
+# networks or volumes of other projects. P0 keeps all data in the memory of one process: there is no
+# volume, and data is lost when the container stops. P1 adds the service `fiscalbridge-postgres`.
+#
+# Settings come from the shell or from a `.env` file next to this file (git-ignored; copy
+# `.env.example`). Defaults are the safe ones.
+name: fiscalbridge-ai
+
+services:
+  fiscalbridge-web:
+    image: fiscalbridge-web:${FISCALBRIDGE_IMAGE_TAG:-local}
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    init: true
+    restart: on-failure:5
+
+    ports:
+      # The app listens on all container interfaces; the host side is what decides who can reach it.
+      # Default: this machine only. Behind a reverse proxy on the same host keep 127.0.0.1 and let the
+      # proxy publish HTTPS (docs/deployment.md). Use 0.0.0.0 only on purpose.
+      - "${FISCALBRIDGE_HOST_BIND:-127.0.0.1}:${FISCALBRIDGE_HOST_PORT:-3000}:3000"
+
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      # Interface inside the container (see the comment in apps/web/Dockerfile).
+      FISCALBRIDGE_BIND_HOST: "0.0.0.0"
+      # The session cookie is Secure in production. Over plain HTTP on a machine other than
+      # localhost the browser drops it: set true only for a local test over HTTP, never on a public
+      # deployment. With an HTTPS proxy in front, leave it false.
+      FISCALBRIDGE_INSECURE_COOKIES: "${FISCALBRIDGE_INSECURE_COOKIES:-false}"
+      # Demo_Session availability (.env.example): idle TTL, activity protection window under capacity
+      # pressure, and the number of trusted reverse proxies (0 = trust no X-Forwarded-For).
+      FISCALBRIDGE_SESSION_TTL_MINUTES: "${FISCALBRIDGE_SESSION_TTL_MINUTES:-30}"
+      FISCALBRIDGE_SESSION_ACTIVE_GRACE_MINUTES: "${FISCALBRIDGE_SESSION_ACTIVE_GRACE_MINUTES:-10}"
+      FISCALBRIDGE_TRUSTED_PROXY_HOPS: "${FISCALBRIDGE_TRUSTED_PROXY_HOPS:-0}"
+      # Explanations: deterministic (default) or simulated (local mock, labelled "Simulated AI").
+      # `real` needs the owner's authorization of provider, model, key and budget, and stays off.
+      AI_MODE: "${AI_MODE:-deterministic}"
+      AI_REAL_PROVIDER_ENABLED: "${AI_REAL_PROVIDER_ENABLED:-false}"
+      # Node heap below the container limit, so the runtime reports memory pressure instead of the
+      # kernel killing the process.
+      NODE_OPTIONS: "--max-old-space-size=768"
+
+    # Resource limits. The in-memory store is capped at 256 MiB of estimated data (Max_Stored_Bytes)
+    # and 500,000 movements; 1 GiB leaves room for the runtime and for requests in flight.
+    mem_limit: 1g
+    memswap_limit: 1g
+    cpus: 1.0
+    pids_limit: 256
+
+    # Least privilege: unprivileged user (set in the image), read-only root file system, no Linux
+    # capabilities, no privilege escalation. /tmp is a small memory-backed scratch space.
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/samples/bank.csv', { signal: AbortSignal.timeout(4000) }).then((response) => process.exit(response.ok ? 0 : 1), () => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+    networks:
+      - fiscalbridge-net
+
+networks:
+  fiscalbridge-net:
+    name: fiscalbridge-net

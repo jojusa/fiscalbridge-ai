@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Forbidden dependencies check",
+      "trigger": "PostFileSave",
+      "description": "After saving a package.json or .dependency-cruiser.cjs, run the dependency rules and the forbidden-API scan. Runs checks and writes no file, so it cannot retrigger itself.",
+      "matcher": "(^|[\\\\/])(package\\.json|\\.dependency-cruiser\\.cjs)$",
+      "action": {
+        "type": "command",
+        "command": "npm run dep:check",
+        "timeout": 180
+      }
+    }
+  ]
+}

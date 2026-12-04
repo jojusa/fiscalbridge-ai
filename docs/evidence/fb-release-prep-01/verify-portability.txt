@@ -1,0 +1,76 @@
+
+> fiscalbridge-ai@0.0.0 portability
+> node scripts/portability-test/run.mjs
+
+FiscalBridge AI portability test (Requirements 2.2, 1.6)
+
+== Node.js version
+node v24.22.1 (win32 x64)
+
+== Build financial-contracts and reconciliation-core with tsc -b (no apps/web)
+$ node <repo>\node_modules\typescript\bin\tsc -b --verbose packages/financial-contracts packages/reconciliation-core   (cwd: .)
+  | 2:24:02 p. m. - Projects in this build: 
+  |     * packages/financial-contracts/tsconfig.json
+  |     * packages/reconciliation-core/tsconfig.json
+  | 
+  | 2:24:02 p. m. - Project 'packages/financial-contracts/tsconfig.json' is up to date because newest input 'packages/financial-contracts/src/index.ts' is older than output 'packages/financial-contracts/tsconfig.tsbuildinfo'
+  | 
+  | 2:24:02 p. m. - Project 'packages/reconciliation-core/tsconfig.json' is up to date because newest input 'packages/reconciliation-core/src/evidence.ts' is older than output 'packages/reconciliation-core/tsconfig.tsbuildinfo'
+ok build graph = [packages/financial-contracts/tsconfig.json, packages/reconciliation-core/tsconfig.json]; apps/web not built
+
+== Pack both packages with npm pack
+$ node <home>\AppData\Roaming\npm\node_modules\npm\bin\npm-cli.js pack --json --pack-destination <repo>\node_modules\.cache\fiscalbridge-portability\tarballs   (cwd: packages/financial-contracts)
+ok fiscalbridge-financial-contracts-0.0.0.tgz (74 files, 54148 bytes, integrity sha512-AxGj9+g2jvFxitvGbihQyadz8/HjZok/WFaWq+U9HV4TZlfnCDSPcnSVZX5f59F9OSPNlR0MihwcYA8XuIdWnw==)
+$ node <home>\AppData\Roaming\npm\node_modules\npm\bin\npm-cli.js pack --json --pack-destination <repo>\node_modules\.cache\fiscalbridge-portability\tarballs   (cwd: packages/reconciliation-core)
+ok fiscalbridge-reconciliation-core-0.0.0.tgz (54 files, 53232 bytes, integrity sha512-ihl9EC75+KHcYAXAFv68a+r2wTNb5dZL75G4ZpwcbNN+vq+HiqmeiyYtBX9TOnZ9v8+2lssmCM9aoZyTYiAqWg==)
+
+== Create the isolated consumer project
+ok node_modules/.cache/fiscalbridge-portability/consumer/package.json dependencies: {"@fiscalbridge/financial-contracts":"file:../tarballs/fiscalbridge-financial-contracts-0.0.0.tgz","@fiscalbridge/reconciliation-core":"file:../tarballs/fiscalbridge-reconciliation-core-0.0.0.tgz"}
+
+== Install the consumer (tarballs + their registry dependencies only)
+$ node <home>\AppData\Roaming\npm\node_modules\npm\bin\npm-cli.js install --no-audit --no-fund --ignore-scripts --prefer-offline --no-workspaces --loglevel=warn   (cwd: node_modules/.cache/fiscalbridge-portability/consumer)
+  | 
+  | added 4 packages in 2s
+
+== Run the consumer script with Node 24
+$ node check.mjs   (cwd: node_modules/.cache/fiscalbridge-portability/consumer)
+  |   ok   @fiscalbridge/financial-contracts resolves inside the isolated node_modules
+  |   ok   @fiscalbridge/financial-contracts resolves to its built dist entry
+  |   ok   @fiscalbridge/reconciliation-core resolves inside the isolated node_modules
+  |   ok   @fiscalbridge/reconciliation-core resolves to its built dist entry
+  |   ok   fixture movements pass contract validation
+  |   ok   every fixture amount is a bigint above 2^53 Minor_Units
+  |   ok   Money add is exact above 2^53
+  |   ok   formatMinorUnits is exact above 2^53
+  |   ok   reconcile returns ok
+  |   ok   engineVersion
+  |   ok   ruleConfigVersion
+  |   ok   matches (rule, status, confidence, movements, evidence)
+  |   ok   anomaly count
+  |   ok   movementStatus
+  |   ok   summary for COP exists
+  |   ok   COP summary (counts, exact totals, rate)
+  |   ok   COP totals are bigint
+  |   ok   result serializes with the contract codec
+  |   ok   JSON carries "minorUnits":"12345678901234567" as a string
+  |   ok   JSON carries "minorUnits":"21352878155975560" as a string
+  |   ok   JSON has no minor units as JSON numbers
+  |   ok   serialized result parses and validates
+  |   ok   JSON round-trip is deep-equal
+  | portability consumer: PASS (23 checks, node v24.22.1)
+
+== Check the installed dependency tree
+$ node <home>\AppData\Roaming\npm\node_modules\npm\bin\npm-cli.js ls --all --json --no-workspaces   (cwd: node_modules/.cache/fiscalbridge-portability/consumer)
+  installed @fiscalbridge/financial-contracts@0.0.0  (node_modules/@fiscalbridge/financial-contracts)
+  installed @fiscalbridge/reconciliation-core@0.0.0  (node_modules/@fiscalbridge/reconciliation-core)
+  installed @noble/hashes@2.4.0  (node_modules/@noble/hashes)
+  installed zod@4.6.7  (node_modules/zod)
+ok 4 packages installed; npm ls reports no problems; no next/react/DB driver/ORM/LLM SDK
+
+portability: PASS (6717 ms)
+  - node v24.22.1
+  - tsc -b built only financial-contracts and reconciliation-core
+  - packed fiscalbridge-financial-contracts-0.0.0.tgz, fiscalbridge-reconciliation-core-0.0.0.tgz
+  - isolated npm install succeeded
+  - consumer reconciled the >2^53 fixture with the expected result
+  - installed tree: @fiscalbridge/financial-contracts, @fiscalbridge/reconciliation-core, @noble/hashes, zod

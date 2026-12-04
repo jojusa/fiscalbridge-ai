@@ -1,0 +1,15 @@
+linux-x64-glibc lockfile entries: 226; platform-specific: 6; failing: 8
+  platform @img/sharp-libvips-linux-x64@1.3.5 license="LGPL-3.0-or-later" dev=false status=provisional-unreviewed
+  platform @img/sharp-linux-x64@0.35.6 license="Apache-2.0" dev=false status=allowed
+  platform @next/swc-linux-x64-gnu@16.4.6 license="MIT" dev=false status=allowed
+  platform @rolldown/binding-linux-x64-gnu@1.3.4 license="MIT" dev=true status=allowed
+  platform @tailwindcss/oxide-linux-x64-gnu@4.3.5 license="MIT" dev=true status=allowed
+  platform lightningcss-linux-x64-gnu@1.33.0 license="MPL-2.0" dev=true status=provisional-unreviewed
+  FAIL @fontsource-variable/inter@5.3.0 license="OFL-1.1" dev=false status=provisional-unreviewed
+  FAIL @fontsource-variable/space-grotesk@5.3.0 license="OFL-1.1" dev=false status=provisional-unreviewed
+  FAIL @fontsource/ibm-plex-mono@5.3.0 license="OFL-1.1" dev=false status=provisional-unreviewed
+  FAIL @img/sharp-libvips-linux-x64@1.3.5 license="LGPL-3.0-or-later" dev=false status=provisional-unreviewed
+  FAIL @img/sharp-wasm32@0.35.6 license="Apache-2.0 AND LGPL-3.0-or-later AND MIT" dev=false status=provisional-unreviewed
+  FAIL caniuse-lite@1.0.30001829 license="CC-BY-4.0" dev=false status=provisional-unreviewed
+  FAIL lightningcss@1.33.0 license="MPL-2.0" dev=true status=provisional-unreviewed
+  FAIL lightningcss-linux-x64-gnu@1.33.0 license="MPL-2.0" dev=true status=provisional-unreviewed

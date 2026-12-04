@@ -1,0 +1,48 @@
+{
+  "name": "fiscalbridge-ai",
+  "version": "0.0.0",
+  "description": "Deterministic bank-to-ledger reconciliation with explain-only AI (synthetic demo data only).",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "examples"
+  ],
+  "scripts": {
+    "verify": "node scripts/verify.mjs",
+    "dep:check": "depcruise \"{packages,apps,examples,scripts,tests,test-support}/**/*.{ts,tsx,mts,cts,js,mjs,cjs,jsx}\" --config .dependency-cruiser.cjs && node scripts/scan-forbidden-apis.mjs",
+    "typecheck": "tsc -b && tsc -p apps/web/tsconfig.json",
+    "lint": "eslint .",
+    "build": "tsc -b && npm run build --workspaces --if-present",
+    "test:unit": "vitest run --project unit",
+    "test:prop": "vitest run --project prop",
+    "test:int": "vitest run --project int",
+    "test:e2e": "npm run test:e2e --workspace=apps/web",
+    "portability": "node scripts/portability-test/run.mjs",
+    "bench": "node scripts/benchmark-runner/run.mjs",
+    "demo:gen": "node scripts/demo-generator/generate.mjs",
+    "openapi:gen": "node scripts/openapi-gen.mjs",
+    "scan:secrets": "node scripts/secrets-scan.mjs",
+    "license:check": "node scripts/license-check.mjs",
+    "examples:run": "node scripts/run-examples.mjs",
+    "inventory": "node scripts/inventory.mjs",
+    "publish:check": "node scripts/publication.mjs check",
+    "publish:evidence": "node scripts/publication.mjs evidence"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.4",
+    "dependency-cruiser": "^18.9.0",
+    "eslint": "^10.16.0",
+    "fast-check": "^4.11.0",
+    "ts-morph": "^28.0.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

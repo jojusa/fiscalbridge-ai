@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "//": "Used only by dependency-cruiser (.dependency-cruiser.cjs). Maps workspace package names to their sources so boundary and circular-import rules work before any package is built. Not part of `tsc -b`.",
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "paths": {
+      "@fiscalbridge/financial-contracts": ["./packages/financial-contracts/src/index.ts"],
+      "@fiscalbridge/reconciliation-core": ["./packages/reconciliation-core/src/index.ts"],
+      "@fiscalbridge/reconciliation-importers": ["./packages/reconciliation-importers/src/index.ts"],
+      "@fiscalbridge/anomaly-analysis": ["./packages/anomaly-analysis/src/index.ts"],
+      "@fiscalbridge/reconciliation-application": ["./packages/reconciliation-application/src/index.ts"],
+      "@fiscalbridge/reconciliation-persistence": ["./packages/reconciliation-persistence/src/index.ts"],
+      "@fiscalbridge/examples": ["./examples/src/index.ts"]
+    }
+  },
+  "include": ["packages/*/src/**/*.ts", "examples/src/**/*.ts"]
+}

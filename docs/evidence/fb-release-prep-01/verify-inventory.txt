@@ -1,0 +1,5 @@
+
+> fiscalbridge-ai@0.0.0 inventory
+> node scripts/inventory.mjs
+
+ok inventory: 222 installed package(s), 69 lockfile entr(y/ies) not installed; wrote docs/dependency-license-inventory.md and reports/inventory/dependency-license-inventory.json

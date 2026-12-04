@@ -1,0 +1,70 @@
+
+> fiscalbridge-ai@0.0.0 bench
+> node scripts/benchmark-runner/run.mjs
+
+[bench] building reconciliation-core and financial-contracts (tsc -b packages/reconciliation-core)
+[bench] scenario Typical: starting child process
+[bench] Typical: generated 5000 bank + 5000 ledger movements in 31 ms
+[bench] Typical: warm-up 1/2 427 ms
+[bench] Typical: warm-up 2/2 398 ms
+[bench] Typical: run 1/10 381 ms, peak heap 97 MiB
+[bench] Typical: run 2/10 378 ms, peak heap 100 MiB
+[bench] Typical: run 3/10 448 ms, peak heap 99 MiB
+[bench] Typical: run 4/10 346 ms, peak heap 100 MiB
+[bench] Typical: run 5/10 262 ms, peak heap 100 MiB
+[bench] Typical: run 6/10 316 ms, peak heap 100 MiB
+[bench] Typical: run 7/10 307 ms, peak heap 100 MiB
+[bench] Typical: run 8/10 300 ms, peak heap 100 MiB
+[bench] Typical: run 9/10 263 ms, peak heap 100 MiB
+[bench] Typical: run 10/10 297 ms, peak heap 99 MiB
+[bench] scenario Repeated_References: starting child process
+[bench] Repeated_References: generated 5000 bank + 5000 ledger movements in 28 ms
+[bench] Repeated_References: warm-up 1/2 386 ms
+[bench] Repeated_References: warm-up 2/2 357 ms
+[bench] Repeated_References: run 1/10 419 ms, peak heap 89 MiB
+[bench] Repeated_References: run 2/10 375 ms, peak heap 95 MiB
+[bench] Repeated_References: run 3/10 393 ms, peak heap 94 MiB
+[bench] Repeated_References: run 4/10 451 ms, peak heap 94 MiB
+[bench] Repeated_References: run 5/10 462 ms, peak heap 94 MiB
+[bench] Repeated_References: run 6/10 394 ms, peak heap 94 MiB
+[bench] Repeated_References: run 7/10 263 ms, peak heap 95 MiB
+[bench] Repeated_References: run 8/10 277 ms, peak heap 95 MiB
+[bench] Repeated_References: run 9/10 343 ms, peak heap 94 MiB
+[bench] Repeated_References: run 10/10 288 ms, peak heap 95 MiB
+[bench] scenario Identical_Amounts: starting child process
+[bench] Identical_Amounts: generated 5000 bank + 5000 ledger movements in 23 ms
+[bench] Identical_Amounts: warm-up 1/2 2198 ms
+[bench] Identical_Amounts: warm-up 2/2 1757 ms
+[bench] Identical_Amounts: run 1/10 1822 ms, peak heap 318 MiB
+[bench] Identical_Amounts: run 2/10 1972 ms, peak heap 403 MiB
+[bench] Identical_Amounts: run 3/10 1778 ms, peak heap 403 MiB
+[bench] Identical_Amounts: run 4/10 2161 ms, peak heap 390 MiB
+[bench] Identical_Amounts: run 5/10 1859 ms, peak heap 390 MiB
+[bench] Identical_Amounts: run 6/10 2103 ms, peak heap 406 MiB
+[bench] Identical_Amounts: run 7/10 2292 ms, peak heap 404 MiB
+[bench] Identical_Amounts: run 8/10 2150 ms, peak heap 390 MiB
+[bench] Identical_Amounts: run 9/10 1904 ms, peak heap 391 MiB
+[bench] Identical_Amounts: run 10/10 1839 ms, peak heap 393 MiB
+[bench] scenario Large_Ambiguity: starting child process
+[bench] Large_Ambiguity: generated 5000 bank + 5000 ledger movements in 19 ms
+[bench] Large_Ambiguity: warm-up 1/2 3172 ms
+[bench] Large_Ambiguity: warm-up 2/2 3196 ms
+[bench] Large_Ambiguity: run 1/10 3121 ms, peak heap 510 MiB
+[bench] Large_Ambiguity: run 2/10 3135 ms, peak heap 661 MiB
+[bench] Large_Ambiguity: run 3/10 2832 ms, peak heap 661 MiB
+[bench] Large_Ambiguity: run 4/10 4072 ms, peak heap 655 MiB
+[bench] Large_Ambiguity: run 5/10 3656 ms, peak heap 661 MiB
+[bench] Large_Ambiguity: run 6/10 2512 ms, peak heap 661 MiB
+[bench] Large_Ambiguity: run 7/10 2555 ms, peak heap 650 MiB
+[bench] Large_Ambiguity: run 8/10 3036 ms, peak heap 655 MiB
+[bench] Large_Ambiguity: run 9/10 3303 ms, peak heap 661 MiB
+[bench] Large_Ambiguity: run 10/10 3105 ms, peak heap 661 MiB
+
+scenario              median ms    p95 ms       peak heap MiB  within 5 s
+Typical               312.296      448.079      100.3          yes
+Repeated_References   384.167      462.521      94.8           yes
+Identical_Amounts     1938.483     2292.217     405.9          yes
+Large_Ambiguity       3113.674     4072.867     660.9          yes
+wrote docs/benchmarks/results/engine-benchmark-results.json
+wrote docs/benchmarks/results/engine-benchmark-results.md
+benchmark gate: PASS

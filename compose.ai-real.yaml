@@ -1,0 +1,40 @@
+# Optional override for compose.yaml (FB-AI-REAL-01). Demo with synthetic data.
+#
+# Turns real AI on for the built-in synthetic demo data. Read docs/ai-real.md first.
+#
+#   docker compose -f compose.yaml -f compose.ai-real.yaml up --build -d
+#   docker compose -f compose.yaml -f compose.ai-real.yaml down
+#
+# The default compose.yaml keeps AI off and carries no provider setting. This file is the only
+# place that switches real AI on, so it is always a deliberate choice.
+#
+# Secrets: the API key is never written to this file, to the image or to the repository. Compose
+# reads FISCALBRIDGE_LLM_API_KEY from the shell environment (or from an env file you pass with
+# --env-file) when it starts the container, and the container receives it as a runtime variable.
+# `${NAME:?message}` stops `docker compose` with that message when the variable is unset, so the
+# service never starts with an empty key.
+#   - Do not run `docker compose config` and paste its output: it prints the interpolated key.
+#   - Anyone who can run `docker inspect` on this machine can read the container's variables.
+#   - Do not pass the key with `--build-arg`: build arguments are stored in the image history.
+#
+# Limits default to the owner's initial targets (100 calls a day, 10 per session, 2 at a time,
+# 800 output tokens, 3,000 input tokens). They are counters in the memory of one process:
+# restarting the container resets them. Set the provider spending limit in the provider's console too.
+services:
+  fiscalbridge-web:
+    environment:
+      AI_MODE: "real"
+      AI_REAL_PROVIDER_ENABLED: "true"
+      FISCALBRIDGE_LLM_BASE_URL: "${FISCALBRIDGE_LLM_BASE_URL:?Set FISCALBRIDGE_LLM_BASE_URL (see docs/ai-real.md)}"
+      FISCALBRIDGE_LLM_MODEL: "${FISCALBRIDGE_LLM_MODEL:?Set FISCALBRIDGE_LLM_MODEL (see docs/ai-real.md)}"
+      FISCALBRIDGE_LLM_API_KEY: "${FISCALBRIDGE_LLM_API_KEY:?Set FISCALBRIDGE_LLM_API_KEY in your shell (see docs/ai-real.md)}"
+      AI_REASONING_EFFORT: "${AI_REASONING_EFFORT:-none}"
+      AI_RESPONSE_FORMAT: "${AI_RESPONSE_FORMAT:-json_schema}"
+      AI_TIMEOUT_MS: "${AI_TIMEOUT_MS:-15000}"
+      AI_MAX_OUTPUT_TOKENS: "${AI_MAX_OUTPUT_TOKENS:-800}"
+      AI_MAX_INPUT_TOKENS: "${AI_MAX_INPUT_TOKENS:-3000}"
+      AI_SESSION_MAX_CALLS: "${AI_SESSION_MAX_CALLS:-10}"
+      AI_GLOBAL_CALLS_PER_MINUTE: "${AI_GLOBAL_CALLS_PER_MINUTE:-10}"
+      AI_GLOBAL_MAX_CONCURRENT: "${AI_GLOBAL_MAX_CONCURRENT:-2}"
+      AI_GLOBAL_DAILY_CALLS: "${AI_GLOBAL_DAILY_CALLS:-100}"
+      AI_GLOBAL_DAILY_TOKENS: "${AI_GLOBAL_DAILY_TOKENS:-380000}"
